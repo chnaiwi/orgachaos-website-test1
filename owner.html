@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="brand/orgachaos-mark.svg" />
+  <title data-i18n="meta.owner.title">Owner console — OrgaChaos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17253b;
+      --muted: #5e6a7e;
+      --paper: #f8f7f3;
+      --white: #fff;
+      --orange: #e8611f;
+      --orange-ink: #bf4a17;
+      --blue: #1d7898;
+      --line: #e8e6df;
+      --radius: 20px;
+      --shadow: 0 14px 40px rgba(23, 37, 59, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(860px, calc(100% - 36px)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(248, 247, 243, .94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-block: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span span { color: var(--orange); }
+    .brand em {
+      font-style: normal;
+      font-size: .66rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--orange-ink);
+      background: #fdeee5;
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ghost, .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .ghost:hover, .lang-switch:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+    .lang-switch svg { width: 17px; height: 17px; }
+
+    main { padding: 38px 0 70px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; letter-spacing: -.055em; }
+    .lead { margin: 0 0 6px; color: var(--muted); }
+    .who { margin: 0 0 26px; font-size: .9rem; color: var(--muted); }
+    .who strong { color: var(--ink); }
+
+    .panel {
+      margin-bottom: 20px;
+      padding: 26px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -.03em; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: .88rem; }
+    label { display: block; margin: 12px 0 6px; font-size: .82rem; font-weight: 700; }
+    textarea, input {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+    }
+    textarea { resize: vertical; min-height: 58px; }
+    textarea:focus, input:focus { outline: 3px solid rgba(29, 120, 152, .2); border-color: var(--blue); }
+    .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+    .primary {
+      padding: 11px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .primary:hover { background: var(--orange-ink); }
+    .primary:disabled { opacity: .6; cursor: progress; }
+    .status { font-size: .85rem; font-weight: 700; color: #b3401a; }
+    .status.is-ok { color: var(--blue); }
+    .ai-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+    .ai-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      font-size: .88rem;
+    }
+    .ai-list li span { font-weight: 700; word-break: break-word; }
+    .ai-list li .ghost { padding: 5px 12px; font-size: .78rem; }
+
+    /* Video and blog cards */
+    .sections { display: flex; gap: 8px; margin: 2px 0 16px; }
+    .section-tab {
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .section-tab.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .card-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .card-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .card-item .preview {
+      width: 64px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1d7898, #17253b);
+      color: var(--white);
+      font-weight: 800;
+    }
+    .card-item strong { display: block; font-size: .95rem; }
+    .card-item .url {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .card-actions button {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-actions button:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+    .card-actions button.danger:hover { border-color: #b3401a; color: #b3401a; }
+    .empty { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
+    #cardForm { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    #cardForm h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .thumb-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .thumb-row input[type="text"] { flex: 1 1 220px; }
+    .thumb-row img { width: 58px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
+    @media (max-width: 560px) {
+      .panel { padding: 20px 18px; }
+      .brand em { display: none; }
+      .pair { grid-template-columns: 1fr; }
+      .card-item { grid-template-columns: 56px minmax(0, 1fr); }
+      .card-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+  </style>
+  <script src="i18n.js?v=9" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span>Orga<span>Chaos</span></span>
+        <em data-i18n="owner.badge">Owner</em>
+      </a>
+      <div class="tools">
+        <button type="button" class="lang-switch" data-lang-toggle aria-label="التبديل إلى العربية" title="التبديل إلى العربية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span data-lang-label>English</span>
+        </button>
+        <a class="ghost" href="index.html" data-i18n="owner.back">Back to site</a>
+        <button type="button" class="ghost" id="signOut" data-i18n="owner.signOut">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 data-i18n="owner.title">Site control</h1>
+    <p class="lead" data-i18n="owner.subtitle">Only the owner account can change anything here.</p>
+    <p class="who"><span data-i18n="owner.signedAs">Signed in as</span> <strong id="ownerEmail">—</strong></p>
+
+    <section class="panel">
+      <h2 data-i18n="owner.noticeTitle">Announcement banner</h2>
+      <p class="hint" data-i18n="owner.noticeHint">Shown at the top of every page. Leave both fields empty to hide it.</p>
+      <form id="noticeForm">
+        <label for="noticeAr" data-i18n="owner.noticeAr">Text in Arabic</label>
+        <textarea id="noticeAr" rows="2" maxlength="300" dir="rtl"></textarea>
+        <label for="noticeEn" data-i18n="owner.noticeEn">Text in English</label>
+        <textarea id="noticeEn" rows="2" maxlength="300" dir="ltr"></textarea>
+        <div class="row">
+          <button type="submit" class="primary" data-i18n="owner.save">Save</button>
+          <span class="status" id="noticeStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="owner.cardsTitle">Videos and blog cards</h2>
+      <p class="hint" data-i18n="owner.cardsHint">Add, edit, remove and reorder the cards on the site. A card needs a full link to appear.</p>
+
+      <div class="sections" role="tablist">
+        <button type="button" class="section-tab is-active" role="tab" aria-selected="true" data-section="videos" data-i18n="owner.cardsVideos">Videos</button>
+        <button type="button" class="section-tab" role="tab" aria-selected="false" data-section="blog" data-i18n="owner.cardsBlog">Blog</button>
+      </div>
+
+      <ul class="card-list" id="cardList"></ul>
+      <p class="empty" id="cardEmpty" hidden data-i18n="owner.cardsEmpty">No cards here yet. Add the first one below.</p>
+
+      <form id="cardForm">
+        <h3 id="cardFormTitle" data-i18n="owner.cardsAdd">Add a card</h3>
+        <input type="hidden" id="cardId" />
+
+        <label for="cardLink" data-i18n="owner.cardsLink">Link (https://…)</label>
+        <input type="url" id="cardLink" placeholder="https://" required />
+
+        <label for="cardThumb" data-i18n="owner.cardsThumb">Thumbnail image (optional)</label>
+        <div class="thumb-row">
+          <input type="text" id="cardThumb" placeholder="https://…" />
+          <button type="button" class="ghost" id="cardUpload" data-i18n="owner.cardsUpload">Upload image</button>
+          <input type="file" id="cardFile" accept="image/*" hidden />
+          <img id="cardThumbPreview" alt="" hidden />
+        </div>
+
+        <div class="pair">
+          <div>
+            <label for="cardTitleAr" data-i18n="owner.cardsTitleAr">Title in Arabic</label>
+            <input id="cardTitleAr" dir="rtl" maxlength="120" />
+          </div>
+          <div>
+            <label for="cardTitleEn" data-i18n="owner.cardsTitleEn">Title in English</label>
+            <input id="cardTitleEn" dir="ltr" maxlength="120" />
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <label for="cardTagAr" data-i18n="owner.cardsTagAr">Small label in Arabic (optional)</label>
+            <input id="cardTagAr" dir="rtl" maxlength="60" />
+          </div>
+          <div>
+            <label for="cardTagEn" data-i18n="owner.cardsTagEn">Small label in English (optional)</label>
+            <input id="cardTagEn" dir="ltr" maxlength="60" />
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <label for="cardTextAr" data-i18n="owner.cardsTextAr">Description in Arabic (optional)</label>
+            <textarea id="cardTextAr" dir="rtl" rows="2" maxlength="300"></textarea>
+          </div>
+          <div>
+            <label for="cardTextEn" data-i18n="owner.cardsTextEn">Description in English (optional)</label>
+            <textarea id="cardTextEn" dir="ltr" rows="2" maxlength="300"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="primary" id="cardSubmit" data-i18n="owner.cardsAdd">Add a card</button>
+          <button type="button" class="ghost" id="cardCancel" hidden data-i18n="owner.cardsCancel">Cancel</button>
+          <span class="status" id="cardStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="owner.aiTitle">AI provider keys</h2>
+      <p class="hint" data-i18n="owner.aiHint">Paste any provider key and press save. If the key is not recognised, type the provider's endpoint and model as well. A key is saved only after the provider answers.</p>
+      <ul class="ai-list" id="aiList" hidden></ul>
+      <p class="hint" id="aiEmpty" data-i18n="owner.aiNone">No provider key yet: the assistant uses the free tier.</p>
+      <form id="aiForm">
+        <label for="aiKey" data-i18n="owner.aiLabel">API key</label>
+        <input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="up_…" />
+        <div class="pair">
+          <div>
+            <label for="aiBase" data-i18n="owner.aiEndpoint">Endpoint (optional)</label>
+            <input id="aiBase" dir="ltr" spellcheck="false" placeholder="https://api.openai.com/v1" />
+          </div>
+          <div>
+            <label for="aiModel" data-i18n="owner.aiModel">Model (optional)</label>
+            <input id="aiModel" dir="ltr" spellcheck="false" placeholder="gpt-4o" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="submit" class="primary" data-i18n="owner.aiSave">Save and check</button>
+          <button type="button" class="ghost" id="aiClear" data-i18n="owner.aiClearAll">Remove all keys</button>
+          <span class="status" id="aiStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="owner.passwordTitle">Owner password</h2>
+      <form id="passwordForm">
+        <label for="currentPassword" data-i18n="owner.current">Current password</label>
+        <input type="password" id="currentPassword" autocomplete="current-password" required />
+        <label for="newPassword" data-i18n="owner.new">New password</label>
+        <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required />
+        <label for="confirmPassword" data-i18n="owner.confirm">Confirm new password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password" minlength="8" required />
+        <div class="row">
+          <button type="submit" class="primary" data-i18n="owner.change">Change password</button>
+          <span class="status" id="passwordStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // The sign-in page hands the session token over in the URL fragment, for
+      // browsers (preview panels) that never send the session cookie. It lives
+      // in memory for this page only and is removed from the address bar.
+      var ownerToken = "";
+      (function takeToken() {
+        var match = /(?:^#|&)oc=([^&]+)/.exec(location.hash || "");
+        if (!match) return;
+        try { ownerToken = decodeURIComponent(match[1]); } catch (error) { ownerToken = ""; }
+        try {
+          history.replaceState(null, "", location.pathname + location.search);
+        } catch (error) { /* the token still works without rewriting */ }
+      })();
+
+      function headers(extra) {
+        var base = { Accept: "application/json" };
+        if (ownerToken) base["X-Owner-Token"] = ownerToken;
+        return Object.assign(base, extra || {});
+      }
+
+      function t(key) {
+        return window.OrgaI18n && window.OrgaI18n.t ? window.OrgaI18n.t(key) : null;
+      }
+      function say(el, key, ok) {
+        var text = t(key);
+        el.textContent = text === null ? "" : text;
+        el.className = "status" + (ok ? " is-ok" : "");
+      }
+      function post(url, payload) {
+        return fetch(url, {
+          method: "POST",
+          headers: headers({ "Content-Type": "application/json" }),
+          body: JSON.stringify(payload || {})
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            if (response.status === 401) location.replace("login.html?next=owner.html&again=1");
+            return { ok: response.ok, error: body.error || "", body: body,
+                     token: typeof body.token === "string" ? body.token : "" };
+          });
+        });
+      }
+
+      var emailEl = document.getElementById("ownerEmail");
+      var noticeForm = document.getElementById("noticeForm");
+      var noticeAr = document.getElementById("noticeAr");
+      var noticeEn = document.getElementById("noticeEn");
+      var noticeStatus = document.getElementById("noticeStatus");
+      var passwordForm = document.getElementById("passwordForm");
+      var passwordStatus = document.getElementById("passwordStatus");
+      var aiForm = document.getElementById("aiForm");
+      var aiKey = document.getElementById("aiKey");
+      var aiBase = document.getElementById("aiBase");
+      var aiModel = document.getElementById("aiModel");
+      var aiList = document.getElementById("aiList");
+      var aiEmpty = document.getElementById("aiEmpty");
+      var aiStatus = document.getElementById("aiStatus");
+
+      function ready() {
+        fetch("/api/owner/status", { headers: headers(), cache: "no-store" })
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            if (!data || !data.signedIn) {
+              // Say why instead of bouncing back to an empty sign-in form.
+              location.replace("login.html?next=owner.html&again=1");
+              return;
+            }
+            emailEl.textContent = data.email || "";
+          })
+          .catch(function () { /* saves report their own failures */ });
+
+        fetch("/api/site", { headers: { Accept: "application/json" } })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data || !data.notice) return;
+            noticeAr.value = String(data.notice.ar || "");
+            noticeEn.value = String(data.notice.en || "");
+          })
+          .catch(function () { /* keep the empty fields */ });
+
+        loadCards();
+        aiState();
+      }
+
+      // Every checked key is kept, newest first: the list is the order the
+      // assistant tries them in, and each row can be removed on its own.
+      function aiRow(entry) {
+        var item = document.createElement("li");
+        var text = document.createElement("span");
+        text.textContent = entry.provider + " · " + entry.model + " · " + entry.hint;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "ghost";
+        remove.textContent = t("owner.aiRemove") || "Remove";
+        remove.addEventListener("click", function () {
+          remove.disabled = true;
+          post("/api/owner/ai", { remove: true, provider: entry.provider, hint: entry.hint })
+            .then(function (result) {
+              if (!result.ok) { say(aiStatus, "owner.failed", false); remove.disabled = false; return; }
+              say(aiStatus, "owner.aiRemoved", true);
+              aiShow(result.body && result.body.entries);
+            })
+            .catch(function () { say(aiStatus, "owner.failed", false); remove.disabled = false; });
+        });
+        item.appendChild(text);
+        item.appendChild(remove);
+        return item;
+      }
+
+      function aiShow(entries) {
+        entries = entries || [];
+        aiList.textContent = "";
+        entries.forEach(function (entry) { aiList.appendChild(aiRow(entry)); });
+        aiList.hidden = !entries.length;
+        aiEmpty.hidden = !!entries.length;
+      }
+
+      function aiState() {
+        fetch("/api/owner/ai", { headers: headers(), cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) { if (data) aiShow(data.entries); })
+          .catch(function () { /* the form reports its own errors */ });
+      }
+
+      aiForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var key = aiKey.value.trim();
+        if (key.length < 8) { say(aiStatus, "owner.aiBad", false); return; }
+        var button = aiForm.querySelector('button[type="submit"]');
+        button.disabled = true;
+        say(aiStatus, "owner.aiChecking", false);
+        post("/api/owner/ai", { key: key, base: aiBase.value.trim(), model: aiModel.value.trim() })
+          .then(function (result) {
+            if (!result.ok) {
+              if (result.body && result.body.problem) {
+                aiStatus.textContent = (t("owner.aiRejected") || "") + " " + result.body.problem;
+                aiStatus.className = "status";
+              } else if (result.error === "full") {
+                // Nothing was dropped to make room: the owner has to pick one.
+                say(aiStatus, "owner.aiFull", false);
+                aiShow(result.body && result.body.entries);
+              } else if (result.error === "key") {
+                say(aiStatus, "owner.aiBad", false);
+              } else {
+                say(aiStatus, "owner.failed", false);
+              }
+              return;
+            }
+            aiKey.value = "";
+            aiBase.value = "";
+            aiModel.value = "";
+            say(aiStatus, "owner.aiSaved", true);
+            aiShow(result.body && result.body.entries);
+          })
+          .catch(function () { say(aiStatus, "owner.failed", false); })
+          .then(function () { button.disabled = false; });
+      });
+
+      document.getElementById("aiClear").addEventListener("click", function () {
+        post("/api/owner/ai", { clear: true })
+          .then(function (result) {
+            if (!result.ok) { say(aiStatus, "owner.failed", false); return; }
+            say(aiStatus, "owner.aiCleared", true);
+            aiShow([]);
+          })
+          .catch(function () { say(aiStatus, "owner.failed", false); });
+      });
+
+      noticeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = noticeForm.querySelector("button");
+        button.disabled = true;
+        post("/api/owner/site", { notice: { ar: noticeAr.value, en: noticeEn.value } })
+          .then(function (result) { say(noticeStatus, result.ok ? "owner.saved" : "owner.failed", result.ok); })
+          .catch(function () { say(noticeStatus, "owner.failed", false); })
+          .then(function () { button.disabled = false; });
+      });
+
+      passwordForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var current = document.getElementById("currentPassword");
+        var fresh = document.getElementById("newPassword");
+        var confirm = document.getElementById("confirmPassword");
+        if (fresh.value.length < 8) { say(passwordStatus, "owner.short", false); return; }
+        if (fresh.value !== confirm.value) { say(passwordStatus, "owner.mismatch", false); return; }
+        var button = passwordForm.querySelector("button");
+        button.disabled = true;
+        post("/api/owner/password", { current: current.value, password: fresh.value, confirm: confirm.value })
+          .then(function (result) {
+            var keys = { wrong: "owner.wrong", short: "owner.short", mismatch: "owner.mismatch" };
+            if (result.ok) {
+              // A new password re-signs every session, so keep the fresh token.
+              if (result.token) ownerToken = result.token;
+              current.value = "";
+              fresh.value = "";
+              confirm.value = "";
+              say(passwordStatus, "owner.changed", true);
+            } else {
+              say(passwordStatus, keys[result.error] || "owner.failed", false);
+            }
+          })
+          .catch(function () { say(passwordStatus, "owner.failed", false); })
+          .then(function () { button.disabled = false; });
+      });
+
+      // --- Video and blog cards ------------------------------------------------
+      var cardList = document.getElementById("cardList");
+      var cardEmpty = document.getElementById("cardEmpty");
+      var cardForm = document.getElementById("cardForm");
+      var cardFormTitle = document.getElementById("cardFormTitle");
+      var cardSubmit = document.getElementById("cardSubmit");
+      var cardCancel = document.getElementById("cardCancel");
+      var cardStatus = document.getElementById("cardStatus");
+      var cardThumb = document.getElementById("cardThumb");
+      var cardThumbPreview = document.getElementById("cardThumbPreview");
+      var cardFile = document.getElementById("cardFile");
+      var cardTabs = document.querySelectorAll(".section-tab");
+      var cardFields = {
+        link: document.getElementById("cardLink"),
+        titleAr: document.getElementById("cardTitleAr"),
+        titleEn: document.getElementById("cardTitleEn"),
+        tagAr: document.getElementById("cardTagAr"),
+        tagEn: document.getElementById("cardTagEn"),
+        textAr: document.getElementById("cardTextAr"),
+        textEn: document.getElementById("cardTextEn")
+      };
+      var cards = { videos: [], blog: [] };
+      var cardSection = "videos";
+      var editingId = "";
+
+      function cardLang() {
+        return (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
+      }
+      function pick(value) {
+        var code = cardLang();
+        return String((value && (value[code] || value.en || value.ar)) || "").trim();
+      }
+      function cardError(code) {
+        return {
+          title: "owner.cardsNeedTitle",
+          link: "owner.cardsNeedLink",
+          thumb: "owner.cardsNeedThumb",
+          limit: "owner.cardsLimit",
+          missing: "owner.cardsMissing",
+          write: "owner.failed"
+        }[code] || "owner.failed";
+      }
+
+      function sendCard(payload) {
+        return post("/api/owner/cards", payload).then(function (result) {
+          if (result.ok && result.body && result.body.cards) {
+            cards = { videos: result.body.cards.videos || [],
+                      blog: result.body.cards.blog || [] };
+            renderCards();
+            return true;
+          }
+          say(cardStatus, cardError(result.error), false);
+          return false;
+        }).catch(function () {
+          say(cardStatus, "owner.failed", false);
+          return false;
+        });
+      }
+
+      function cardButton(labelKey, text, onClick, extraClass) {
+        var button = document.createElement("button");
+        button.type = "button";
+        if (extraClass) button.className = extraClass;
+        button.setAttribute("data-i18n-attr", "aria-label:" + labelKey);
+        button.setAttribute("aria-label", t(labelKey) || text);
+        button.textContent = text;
+        button.addEventListener("click", onClick);
+        return button;
+      }
+
+      function renderCards() {
+        cardList.textContent = "";
+        var items = cards[cardSection] || [];
+        cardEmpty.hidden = items.length > 0;
+        items.forEach(function (card, index) {
+          var row = document.createElement("li");
+          row.className = "card-item";
+
+          var preview;
+          if (card.thumb) {
+            preview = document.createElement("img");
+            preview.className = "preview";
+            preview.src = card.thumb;
+            preview.alt = "";
+          } else {
+            preview = document.createElement("span");
+            preview.className = "preview";
+            preview.textContent = cardSection === "videos" ? "▶" : "✎";
+            preview.setAttribute("aria-hidden", "true");
+          }
+          row.appendChild(preview);
+
+          var info = document.createElement("div");
+          var title = document.createElement("strong");
+          title.textContent = pick(card.title) || card.href;
+          info.appendChild(title);
+          var url = document.createElement("span");
+          url.className = "url";
+          url.textContent = card.href;
+          info.appendChild(url);
+          row.appendChild(info);
+
+          var actions = document.createElement("div");
+          actions.className = "card-actions";
+          var up = cardButton("owner.cardsUp", "↑", function () { moveCard(card.id, "up"); });
+          up.disabled = index === 0;
+          var down = cardButton("owner.cardsDown", "↓", function () { moveCard(card.id, "down"); });
+          down.disabled = index === items.length - 1;
+          actions.appendChild(up);
+          actions.appendChild(down);
+          actions.appendChild(cardButton("owner.cardsEditAction", t("owner.cardsEditAction") || "Edit",
+            function () { editCard(card); }));
+          actions.appendChild(cardButton("owner.cardsDelete", t("owner.cardsDelete") || "Delete",
+            function () { deleteCard(card); }, "danger"));
+          row.appendChild(actions);
+
+          cardList.appendChild(row);
+        });
+      }
+
+      function setFormMode(card) {
+        editingId = card ? card.id : "";
+        var titleKey = card ? "owner.cardsEdit" : "owner.cardsAdd";
+        var submitKey = card ? "owner.cardsSave" : "owner.cardsAdd";
+        cardFormTitle.setAttribute("data-i18n", titleKey);
+        cardFormTitle.textContent = t(titleKey) || "";
+        cardSubmit.setAttribute("data-i18n", submitKey);
+        cardSubmit.textContent = t(submitKey) || "";
+        cardCancel.hidden = !card;
+      }
+
+      function showThumb() {
+        var url = cardThumb.value.trim();
+        if (url) {
+          cardThumbPreview.src = url;
+          cardThumbPreview.hidden = false;
+        } else {
+          cardThumbPreview.removeAttribute("src");
+          cardThumbPreview.hidden = true;
+        }
+      }
+
+      function resetForm() {
+        cardForm.reset();
+        cardFields.link.value = "";
+        cardFields.titleAr.value = "";
+        cardFields.titleEn.value = "";
+        cardFields.tagAr.value = "";
+        cardFields.tagEn.value = "";
+        cardFields.textAr.value = "";
+        cardFields.textEn.value = "";
+        cardThumb.value = "";
+        cardFile.value = "";
+        showThumb();
+        setFormMode(null);
+        say(cardStatus, "", true);
+      }
+
+      function editCard(card) {
+        cardFields.link.value = card.href || "";
+        cardFields.titleAr.value = (card.title && card.title.ar) || "";
+        cardFields.titleEn.value = (card.title && card.title.en) || "";
+        cardFields.tagAr.value = (card.tag && card.tag.ar) || "";
+        cardFields.tagEn.value = (card.tag && card.tag.en) || "";
+        cardFields.textAr.value = (card.text && card.text.ar) || "";
+        cardFields.textEn.value = (card.text && card.text.en) || "";
+        cardThumb.value = card.thumb || "";
+        showThumb();
+        setFormMode(card);
+        cardForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function moveCard(id, direction) {
+        sendCard({ action: "move", section: cardSection, id: id, direction: direction })
+          .then(function (ok) { if (ok) say(cardStatus, "owner.cardsMoved", true); });
+      }
+
+      function deleteCard(card) {
+        if (!window.confirm(t("owner.cardsConfirm") || "Delete this card?")) return;
+        sendCard({ action: "delete", section: cardSection, id: card.id }).then(function (ok) {
+          if (!ok) return;
+          if (editingId === card.id) resetForm();
+          say(cardStatus, "owner.cardsDeleted", true);
+        });
+      }
+
+      function loadCards() {
+        fetch("/api/site", { headers: { Accept: "application/json" }, cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data || !data.cards) return;
+            cards = { videos: data.cards.videos || [], blog: data.cards.blog || [] };
+            renderCards();
+          })
+          .catch(function () { /* the list reports its own failures */ });
+      }
+
+      Array.prototype.forEach.call(cardTabs, function (tab) {
+        tab.addEventListener("click", function () {
+          cardSection = tab.getAttribute("data-section") || "videos";
+          Array.prototype.forEach.call(cardTabs, function (other) {
+            var active = other === tab;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-selected", String(active));
+          });
+          resetForm();
+          renderCards();
+        });
+      });
+
+      cardForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var card = {
+          href: cardFields.link.value.trim(),
+          thumb: cardThumb.value.trim(),
+          title: { ar: cardFields.titleAr.value.trim(), en: cardFields.titleEn.value.trim() },
+          tag: { ar: cardFields.tagAr.value.trim(), en: cardFields.tagEn.value.trim() },
+          text: { ar: cardFields.textAr.value.trim(), en: cardFields.textEn.value.trim() }
+        };
+        if (!card.title.ar && !card.title.en) { say(cardStatus, "owner.cardsNeedTitle", false); return; }
+        if (!/^https?:\/\/\S+$/i.test(card.href)) { say(cardStatus, "owner.cardsNeedLink", false); return; }
+        if (card.thumb && !/^(https?:\/\/|\/uploads\/)/i.test(card.thumb)) {
+          say(cardStatus, "owner.cardsNeedThumb", false);
+          return;
+        }
+        var adding = !editingId;
+        cardSubmit.disabled = true;
+        sendCard({ action: adding ? "add" : "update", section: cardSection, id: editingId, card: card })
+          .then(function (ok) {
+            cardSubmit.disabled = false;
+            if (!ok) return;
+            resetForm();
+            say(cardStatus, adding ? "owner.cardsAdded" : "owner.cardsSaved", true);
+          });
+      });
+
+      cardCancel.addEventListener("click", resetForm);
+      cardThumb.addEventListener("input", showThumb);
+
+      document.getElementById("cardUpload").addEventListener("click", function () {
+        cardFile.click();
+      });
+
+      cardFile.addEventListener("change", function () {
+        var file = cardFile.files && cardFile.files[0];
+        if (!file) return;
+        if (!/^image\//i.test(file.type || "")) {
+          say(cardStatus, "owner.cardsNeedThumb", false);
+          cardFile.value = "";
+          return;
+        }
+        say(cardStatus, "", true);
+        fetch("/api/upload", {
+          method: "POST",
+          headers: headers({ "Content-Type": file.type || "application/octet-stream",
+                             "X-File-Name": file.name }),
+          body: file
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            cardFile.value = "";
+            if (!response.ok || !body.url) {
+              say(cardStatus, "owner.failed", false);
+              return;
+            }
+            cardThumb.value = body.url;
+            showThumb();
+            say(cardStatus, "owner.cardsUploaded", true);
+          });
+        }).catch(function () {
+          cardFile.value = "";
+          say(cardStatus, "owner.failed", false);
+        });
+      });
+
+      document.addEventListener("orga:lang", function () {
+        renderCards();
+      });
+
+      document.getElementById("signOut").addEventListener("click", function () {
+        post("/api/owner/logout", {})
+          .catch(function () { /* the cookie is cleared either way */ })
+          .then(function () { location.replace("login.html"); });
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", ready);
+      } else {
+        ready();
+      }
+    })();
+  </script>
+</body>
+</html>

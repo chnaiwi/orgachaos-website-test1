@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>OrgaChaos</title>
+  <rect width="64" height="64" rx="17" fill="#0d1c3a"/>
+  <g>
+    <rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(0 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(45 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(90 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(135 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(180 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(225 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(270 32 32)"/><rect x="29.2" y="6.6" width="5.6" height="7.4" rx="1.4" fill="#f8f7f3" transform="rotate(315 32 32)"/>
+    <circle cx="32" cy="32" r="13.4" fill="none" stroke="#f8f7f3" stroke-width="4.6"/>
+  </g>
+</svg>
