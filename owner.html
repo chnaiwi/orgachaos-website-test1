@@ -100,7 +100,7 @@
     .panel h2 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -.03em; }
     .hint { margin: 0 0 14px; color: var(--muted); font-size: .88rem; }
     label { display: block; margin: 12px 0 6px; font-size: .82rem; font-weight: 700; }
-    textarea, input {
+    textarea, input, select {
       width: 100%;
       padding: 11px 13px;
       background: var(--paper);
@@ -200,8 +200,36 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .card-actions button:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+    .card-actions button, .card-actions a {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-actions button:hover, .card-actions a:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
     .card-actions button.danger:hover { border-color: #b3401a; color: #b3401a; }
+    .card-actions button:disabled { opacity: .45; cursor: default; }
+    .media-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+    .media-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 10px;
+      align-items: end;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .media-item .url { font-size: .8rem; color: var(--muted); word-break: break-all; }
+    .media-item .media-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+    @media (max-width: 560px) {
+      .media-item { grid-template-columns: 1fr; }
+    }
     .empty { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
     #cardForm { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
     #cardForm h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
@@ -209,6 +237,7 @@
     .thumb-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .thumb-row input[type="text"] { flex: 1 1 220px; }
     .thumb-row img { width: 58px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    #pubPhotoPreview { display: block; max-width: 190px; max-height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
 
     @media (max-width: 560px) {
       .panel { padding: 20px 18px; }
@@ -218,7 +247,7 @@
       .card-actions { grid-column: 1 / -1; justify-content: flex-start; }
     }
   </style>
-  <script src="i18n.js?v=9" defer></script>
+  <script src="i18n.js?v=10" defer></script>
 </head>
 <body>
   <header>
@@ -242,6 +271,118 @@
     <h1 data-i18n="owner.title">Site control</h1>
     <p class="lead" data-i18n="owner.subtitle">Only the owner account can change anything here.</p>
     <p class="who"><span data-i18n="owner.signedAs">Signed in as</span> <strong id="ownerEmail">—</strong></p>
+
+    <section class="panel" id="publishPanel">
+      <h2 data-i18n="owner.publishTitle">Publish a post</h2>
+      <p class="hint" data-i18n="owner.publishHint">Write the article, or pick a picture or a video from your device, then press publish. No link needed.</p>
+
+      <div class="sections" role="tablist">
+        <button type="button" class="section-tab is-active" role="tab" aria-selected="true" data-publish="article" data-i18n="owner.publishArticle">Article</button>
+        <button type="button" class="section-tab" role="tab" aria-selected="false" data-publish="photo" data-i18n="owner.publishPhoto">Picture</button>
+        <button type="button" class="section-tab" role="tab" aria-selected="false" data-publish="video" data-i18n="owner.publishVideo">Video</button>
+      </div>
+
+      <form id="publishForm">
+        <label for="pubTitle" data-i18n="owner.publishTitleField">Title</label>
+        <input id="pubTitle" dir="auto" maxlength="160" />
+
+        <div data-pane="article">
+          <label for="pubBody" data-i18n="owner.publishBody">Article text</label>
+          <textarea id="pubBody" dir="auto" rows="7"></textarea>
+        </div>
+
+        <div data-pane="photo" hidden>
+          <label for="pubPhoto" data-i18n="owner.publishPhotoFile">Picture file</label>
+          <input type="file" id="pubPhoto" accept="image/*" />
+          <img id="pubPhotoPreview" alt="" hidden />
+          <label for="pubCaption" data-i18n="owner.publishCaption">Caption (optional)</label>
+          <textarea id="pubCaption" dir="auto" rows="3"></textarea>
+        </div>
+
+        <div data-pane="video" hidden>
+          <label for="pubVideo" data-i18n="owner.publishVideoFile">Video file</label>
+          <input type="file" id="pubVideo" accept="video/*" />
+          <label for="pubThumb" data-i18n="owner.publishThumb">Cover picture (optional)</label>
+          <input type="file" id="pubThumb" accept="image/*" />
+          <label for="pubDesc" data-i18n="owner.publishDesc">One-line description (optional)</label>
+          <input id="pubDesc" dir="auto" maxlength="200" />
+        </div>
+
+        <div class="row">
+          <button type="submit" class="primary" id="pubSubmit" data-i18n="owner.publishSubmit">Publish now</button>
+          <span class="status" id="pubStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="postsPanel">
+      <h2 data-i18n="owner.postsTitle">Published posts</h2>
+      <p class="hint" data-i18n="owner.postsHint">Everything that is already on the site. Edit or delete a post, including the pictures and clips inside an article.</p>
+
+      <div class="sections" role="tablist" data-i18n-attr="aria-label:owner.postsTitle">
+        <button type="button" class="section-tab is-active" role="tab" aria-selected="true" data-posts="articles" data-i18n="owner.postsArticles">Articles</button>
+        <button type="button" class="section-tab" role="tab" aria-selected="false" data-posts="videos" data-i18n="owner.postsVideos">Videos</button>
+      </div>
+
+      <ul class="card-list" id="postList"></ul>
+      <p class="empty" id="postEmpty" hidden data-i18n="owner.postsEmpty">Nothing has been published here yet. Publish something above and it will appear here.</p>
+
+      <form id="postForm" hidden>
+        <h3 id="postFormTitle" data-i18n="owner.postsEdit">Edit post</h3>
+        <input type="hidden" id="postId" />
+
+        <label for="postTitle" data-i18n="owner.publishTitleField">Title</label>
+        <input id="postTitle" dir="auto" maxlength="160" />
+
+        <label for="postCategory" data-i18n="owner.postsCategory">Category</label>
+        <select id="postCategory">
+          <option value="" data-i18n="owner.postsNoCategory">No category</option>
+          <option value="crafts" data-i18n="cat.crafts">Crafts</option>
+          <option value="repair" data-i18n="cat.repair">Device repair</option>
+          <option value="sport" data-i18n="cat.sport">Sport &amp; movement</option>
+          <option value="books" data-i18n="cat.books">Books &amp; knowledge</option>
+          <option value="apps" data-i18n="cat.apps">Apps &amp; games</option>
+        </select>
+
+        <div id="postVideoFields" hidden>
+          <label for="postHref" data-i18n="owner.cardsLink">Link</label>
+          <input id="postHref" dir="ltr" />
+          <label for="postThumb" data-i18n="owner.cardsThumb">Thumbnail image (optional)</label>
+          <input id="postThumb" dir="ltr" />
+        </div>
+
+        <label for="postBody" data-i18n="owner.publishBody">Article text</label>
+        <textarea id="postBody" dir="auto" rows="8"></textarea>
+
+        <div id="postMediaWrap">
+          <label data-i18n="owner.postsMedia">Pictures and clips inside the article</label>
+          <ul class="media-list" id="postMedia"></ul>
+          <div class="row">
+            <label class="ghost" for="postMediaFile" data-i18n="owner.postsAddMedia">Add a picture or clip</label>
+            <input type="file" id="postMediaFile" accept="image/*,video/*" hidden />
+            <select id="postMediaPosition" data-i18n-attr="aria-label:owner.postsPosition" aria-label="Where it sits in the article">
+              <option value="start" data-i18n="owner.postsStart">At the start</option>
+              <option value="middle" data-i18n="owner.postsMiddle">In the middle</option>
+              <option value="end" selected data-i18n="owner.postsEnd">At the end</option>
+            </select>
+            <span class="status" id="postMediaStatus" role="status"></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="primary" data-i18n="owner.postsSave">Save changes</button>
+          <button type="button" class="ghost" id="postCancel" data-i18n="owner.cardsCancel">Cancel</button>
+          <span class="status" id="postStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="commentsPanel">
+      <h2 data-i18n="owner.commentsTitle">Visitor comments</h2>
+      <p class="hint" data-i18n="owner.commentsHint">Approve, hide or delete what visitors wrote under an article. Emails are never shown, not even here.</p>
+      <ul class="card-list" id="commentList"></ul>
+      <p class="empty" id="commentEmpty" hidden data-i18n="owner.commentsEmpty">No comments yet.</p>
+    </section>
 
     <section class="panel">
       <h2 data-i18n="owner.noticeTitle">Announcement banner</h2>
@@ -275,7 +416,12 @@
         <input type="hidden" id="cardId" />
 
         <label for="cardLink" data-i18n="owner.cardsLink">Link (https://…)</label>
-        <input type="url" id="cardLink" placeholder="https://" required />
+        <input type="text" id="cardLink" inputmode="url" placeholder="https://" />
+        <div class="thumb-row">
+          <button type="button" class="ghost" id="cardVideoBtn" data-i18n="owner.cardsUploadVideo">Upload video</button>
+          <input type="file" id="cardVideoFile" accept="video/*" hidden />
+          <span class="status" id="cardVideoStatus" role="status"></span>
+        </div>
 
         <label for="cardThumb" data-i18n="owner.cardsThumb">Thumbnail image (optional)</label>
         <div class="thumb-row">
@@ -450,6 +596,8 @@
           .catch(function () { /* keep the empty fields */ });
 
         loadCards();
+        loadPosts();
+        loadComments();
         aiState();
       }
 
@@ -547,6 +695,162 @@
           .then(function () { button.disabled = false; });
       });
 
+      // --- Publishing without a link -------------------------------------------
+      var publishForm = document.getElementById("publishForm");
+      var publishTabs = document.querySelectorAll("[data-publish]");
+      var pubSubmit = document.getElementById("pubSubmit");
+      var pubStatus = document.getElementById("pubStatus");
+      var pubTitle = document.getElementById("pubTitle");
+      var pubBody = document.getElementById("pubBody");
+      var pubPhoto = document.getElementById("pubPhoto");
+      var pubPhotoPreview = document.getElementById("pubPhotoPreview");
+      var pubCaption = document.getElementById("pubCaption");
+      var pubVideo = document.getElementById("pubVideo");
+      var pubThumb = document.getElementById("pubThumb");
+      var pubDesc = document.getElementById("pubDesc");
+      var publishKind = "article";
+
+      function langCode() {
+        return (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
+      }
+
+      function pubPane() {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"), function (pane) {
+          pane.hidden = pane.getAttribute("data-pane") !== publishKind;
+        });
+      }
+
+      function pubStatusText(text, ok, url) {
+        pubStatus.textContent = text || "";
+        pubStatus.className = "status" + (ok ? " is-ok" : "");
+        if (!url) return;
+        var link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = " " + (t("owner.publishOpen") || "Open it");
+        pubStatus.appendChild(link);
+      }
+
+      function uploadFile(file) {
+        return fetch("/api/upload", {
+          method: "POST",
+          headers: headers({ "Content-Type": file.type || "application/octet-stream",
+                             "X-File-Name": file.name }),
+          body: file
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            if (!response.ok || !body.url) throw new Error(body.error || "upload");
+            return body.url;
+          });
+        });
+      }
+
+      function pubDone(result) {
+        pubSubmit.disabled = false;
+        if (!result || !result.ok) {
+          pubStatusText(t(result && result.error === "limit" ? "owner.publishLimit" : "owner.publishFailed"), false);
+          return;
+        }
+        var kind = result.body && result.body.kind;
+        var key = kind === "article" ? "owner.publishDoneArticle"
+          : kind === "photo" ? "owner.publishDonePhoto" : "owner.publishDoneVideo";
+        pubStatusText(t(key), true, result.body && result.body.url);
+        pubTitle.value = "";
+        pubBody.value = "";
+        pubCaption.value = "";
+        pubDesc.value = "";
+        pubPhoto.value = "";
+        pubVideo.value = "";
+        pubThumb.value = "";
+        pubPhotoPreview.hidden = true;
+        loadCards();
+        loadPosts();
+      }
+
+      function pubFailed() {
+        pubSubmit.disabled = false;
+        pubStatusText(t("owner.publishFailed"), false);
+      }
+
+      function fileTitle(file) {
+        return String((file && file.name) || "").replace(/\.[^.]+$/, "").slice(0, 120);
+      }
+
+      Array.prototype.forEach.call(publishTabs, function (tab) {
+        tab.addEventListener("click", function () {
+          publishKind = tab.getAttribute("data-publish") || "article";
+          Array.prototype.forEach.call(publishTabs, function (other) {
+            var active = other === tab;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-selected", String(active));
+          });
+          pubStatus.textContent = "";
+          pubStatus.className = "status";
+          pubPane();
+        });
+      });
+      pubPane();
+
+      pubPhoto.addEventListener("change", function () {
+        var file = pubPhoto.files && pubPhoto.files[0];
+        if (!file) { pubPhotoPreview.hidden = true; return; }
+        if (!/^image\//i.test(file.type || "")) { pubPhotoPreview.hidden = true; return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          pubPhotoPreview.src = String(reader.result || "");
+          pubPhotoPreview.hidden = false;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      publishForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        pubSubmit.disabled = true;
+
+        if (publishKind === "article") {
+          if (!pubTitle.value.trim()) { pubSubmit.disabled = false; pubStatusText(t("owner.publishNeedTitle"), false); return; }
+          if (!pubBody.value.trim()) { pubSubmit.disabled = false; pubStatusText(t("owner.publishNeedBody"), false); return; }
+          pubStatusText(t("owner.publishWorking"), true);
+          post("/api/owner/publish", { kind: "article", title: pubTitle.value.trim(), body: pubBody.value, lang: langCode() })
+            .then(pubDone).catch(pubFailed);
+          return;
+        }
+
+        if (publishKind === "photo") {
+          var photo = pubPhoto.files && pubPhoto.files[0];
+          if (!photo) { pubSubmit.disabled = false; pubStatusText(t("owner.publishNeedPhoto"), false); return; }
+          pubStatusText(t("owner.publishWorking"), true);
+          uploadFile(photo).then(function (url) {
+            return post("/api/owner/publish", {
+              kind: "photo",
+              title: pubTitle.value.trim() || fileTitle(photo),
+              body: pubCaption.value,
+              image: url,
+              lang: langCode()
+            });
+          }).then(pubDone).catch(pubFailed);
+          return;
+        }
+
+        var video = pubVideo.files && pubVideo.files[0];
+        if (!video) { pubSubmit.disabled = false; pubStatusText(t("owner.publishNeedVideo"), false); return; }
+        pubStatusText(t("owner.publishWorking"), true);
+        var cover = pubThumb.files && pubThumb.files[0];
+        (cover ? uploadFile(cover) : Promise.resolve("")).then(function (thumbUrl) {
+          return uploadFile(video).then(function (url) {
+            return post("/api/owner/publish", {
+              kind: "video",
+              title: pubTitle.value.trim() || fileTitle(video),
+              url: url,
+              image: thumbUrl || "",
+              text: pubDesc.value,
+              lang: langCode()
+            });
+          });
+        }).then(pubDone).catch(pubFailed);
+      });
+
       passwordForm.addEventListener("submit", function (event) {
         event.preventDefault();
         var current = document.getElementById("currentPassword");
@@ -585,7 +889,7 @@
       var cardThumb = document.getElementById("cardThumb");
       var cardThumbPreview = document.getElementById("cardThumbPreview");
       var cardFile = document.getElementById("cardFile");
-      var cardTabs = document.querySelectorAll(".section-tab");
+      var cardTabs = document.querySelectorAll(".section-tab[data-section]");
       var cardFields = {
         link: document.getElementById("cardLink"),
         titleAr: document.getElementById("cardTitleAr"),
@@ -794,7 +1098,7 @@
           text: { ar: cardFields.textAr.value.trim(), en: cardFields.textEn.value.trim() }
         };
         if (!card.title.ar && !card.title.en) { say(cardStatus, "owner.cardsNeedTitle", false); return; }
-        if (!/^https?:\/\/\S+$/i.test(card.href)) { say(cardStatus, "owner.cardsNeedLink", false); return; }
+        if (!/^(https?:\/\/|\/uploads\/)\S+$/i.test(card.href)) { say(cardStatus, "owner.cardsNeedLink", false); return; }
         if (card.thumb && !/^(https?:\/\/|\/uploads\/)/i.test(card.thumb)) {
           say(cardStatus, "owner.cardsNeedThumb", false);
           return;
@@ -848,8 +1152,428 @@
         });
       });
 
+      // A video from his device fills the card's link with its /uploads URL, so
+      // neither a hosting link nor a thumbnail has to be typed by hand.
+      var cardVideoBtn = document.getElementById("cardVideoBtn");
+      var cardVideoFile = document.getElementById("cardVideoFile");
+      var cardVideoStatus = document.getElementById("cardVideoStatus");
+      cardVideoBtn.addEventListener("click", function () { cardVideoFile.click(); });
+      cardVideoFile.addEventListener("change", function () {
+        var file = cardVideoFile.files && cardVideoFile.files[0];
+        if (!file) return;
+        if (!/^video\//i.test(file.type || "")) {
+          say(cardVideoStatus, "owner.cardsNeedVideo", false);
+          cardVideoFile.value = "";
+          return;
+        }
+        say(cardVideoStatus, "owner.publishWorking", true);
+        fetch("/api/upload", {
+          method: "POST",
+          headers: headers({ "Content-Type": file.type || "application/octet-stream",
+                             "X-File-Name": file.name }),
+          body: file
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            cardVideoFile.value = "";
+            if (!response.ok || !body.url) {
+              say(cardVideoStatus, "owner.failed", false);
+              return;
+            }
+            cardFields.link.value = body.url;
+            say(cardVideoStatus, "owner.cardsVideoUploaded", true);
+          });
+        }).catch(function () {
+          cardVideoFile.value = "";
+          say(cardVideoStatus, "owner.failed", false);
+        });
+      });
+
       document.addEventListener("orga:lang", function () {
         renderCards();
+        renderPosts();
+        renderMedia();
+      });
+
+      // --- Published posts: list, edit and delete ------------------------------
+      // The post list reads the same site data the site itself uses, so the
+      // console and the published pages can never disagree.
+      var POST_CATS = [
+        { key: "crafts", ar: "الحرف اليدوية", en: "Crafts" },
+        { key: "repair", ar: "صيانة الأجهزة", en: "Device repair" },
+        { key: "sport", ar: "الرياضة والحركة", en: "Sport & movement" },
+        { key: "books", ar: "الكتب والمعرفة", en: "Books & knowledge" },
+        { key: "apps", ar: "التطبيقات والألعاب", en: "Apps & games" }
+      ];
+      var postList = document.getElementById("postList");
+      var postEmpty = document.getElementById("postEmpty");
+      var commentList = document.getElementById("commentList");
+      var commentEmpty = document.getElementById("commentEmpty");
+      var comments = [];
+      var postForm = document.getElementById("postForm");
+      var postFormTitle = document.getElementById("postFormTitle");
+      var postId = document.getElementById("postId");
+      var postTitle = document.getElementById("postTitle");
+      var postCategory = document.getElementById("postCategory");
+      var postBody = document.getElementById("postBody");
+      var postHref = document.getElementById("postHref");
+      var postThumb = document.getElementById("postThumb");
+      var postVideoFields = document.getElementById("postVideoFields");
+      var postMediaWrap = document.getElementById("postMediaWrap");
+      var postMedia = document.getElementById("postMedia");
+      var postMediaFile = document.getElementById("postMediaFile");
+      var postMediaPosition = document.getElementById("postMediaPosition");
+      var postMediaStatus = document.getElementById("postMediaStatus");
+      var postStatus = document.getElementById("postStatus");
+      var postCancel = document.getElementById("postCancel");
+      var posts = { articles: [], videos: [] };
+      var postsSection = "articles";
+      var editingPost = null;
+
+      var postTabs = document.querySelectorAll(".section-tab[data-posts]");
+
+      function catTag(key) {
+        for (var i = 0; i < POST_CATS.length; i++) {
+          if (POST_CATS[i].key === key) return { ar: POST_CATS[i].ar, en: POST_CATS[i].en };
+        }
+        return { ar: "", en: "" };
+      }
+
+      function catKeyOf(tag) {
+        var ar = String((tag && tag.ar) || "").trim();
+        var en = String((tag && tag.en) || "").trim();
+        for (var i = 0; i < POST_CATS.length; i++) {
+          if (POST_CATS[i].ar === ar || POST_CATS[i].en === en) return POST_CATS[i].key;
+        }
+        return "";
+      }
+
+      function postUrl(post) {
+        return postsSection === "articles"
+          ? "/blog/" + encodeURIComponent(post.slug)
+          : String(post.href || "");
+      }
+
+      function postCategoryLabel(post) {
+        var key = catKeyOf(post.tag);
+        for (var i = 0; i < POST_CATS.length; i++) {
+          if (POST_CATS[i].key === key) return POST_CATS[i][cardLang() === "ar" ? "ar" : "en"];
+        }
+        return "";
+      }
+
+      function postButton(labelKey, text, onClick, extraClass) {
+        var button = document.createElement("button");
+        button.type = "button";
+        if (extraClass) button.className = extraClass;
+        button.textContent = text;
+        button.addEventListener("click", onClick);
+        return button;
+      }
+
+      function renderPosts() {
+        postList.textContent = "";
+        var items = posts[postsSection] || [];
+        postEmpty.hidden = items.length > 0;
+        items.forEach(function (post) {
+          var row = document.createElement("li");
+          row.className = "card-item";
+
+          var image = postsSection === "articles" ? post.image : post.thumb;
+          var preview;
+          if (image) {
+            preview = document.createElement("img");
+            preview.className = "preview";
+            preview.src = image;
+            preview.alt = "";
+          } else {
+            preview = document.createElement("span");
+            preview.className = "preview";
+            preview.textContent = postsSection === "articles" ? "✎" : "▶";
+            preview.setAttribute("aria-hidden", "true");
+          }
+          row.appendChild(preview);
+
+          var info = document.createElement("div");
+          var title = document.createElement("strong");
+          title.textContent = postsSection === "articles" ? post.title : pick(post.title);
+          info.appendChild(title);
+          var url = document.createElement("span");
+          url.className = "url";
+          url.textContent = postUrl(post);
+          info.appendChild(url);
+          var category = postCategoryLabel(post);
+          if (category) {
+            var badge = document.createElement("span");
+            badge.className = "url";
+            badge.textContent = category;
+            info.appendChild(badge);
+          }
+          row.appendChild(info);
+
+          var actions = document.createElement("div");
+          actions.className = "card-actions";
+          var open = document.createElement("a");
+          open.href = postUrl(post);
+          open.target = "_blank";
+          open.rel = "noopener";
+          open.textContent = t("owner.postsOpen") || "Open";
+          actions.appendChild(open);
+          actions.appendChild(postButton("owner.cardsEditAction", t("owner.cardsEditAction") || "Edit",
+            function () { startEdit(post); }));
+          actions.appendChild(postButton("owner.cardsDelete", t("owner.cardsDelete") || "Delete",
+            function () { deletePost(post); }, "danger"));
+          row.appendChild(actions);
+
+          postList.appendChild(row);
+        });
+      }
+
+      function renderMedia() {
+        postMedia.textContent = "";
+        if (!editingPost || postsSection !== "articles") return;
+        var media = editingPost.media || [];
+        var positions = [
+          ["start", t("owner.postsStart") || "At the start"],
+          ["middle", t("owner.postsMiddle") || "In the middle"],
+          ["end", t("owner.postsEnd") || "At the end"]
+        ];
+        media.forEach(function (item, index) {
+          var row = document.createElement("li");
+          row.className = "media-item";
+
+          var info = document.createElement("div");
+          var url = document.createElement("span");
+          url.className = "url";
+          url.textContent = (item.type === "video" ? "▶ " : "🖼 ") + item.url;
+          info.appendChild(url);
+          var caption = document.createElement("input");
+          caption.value = item.caption || "";
+          caption.setAttribute("placeholder", t("owner.publishCaption") || "Caption (optional)");
+          caption.addEventListener("input", function () { item.caption = caption.value; });
+          info.appendChild(caption);
+
+          var position = document.createElement("select");
+          position.setAttribute("aria-label", t("owner.postsPosition") || "Position");
+          positions.forEach(function (pair) {
+            var option = document.createElement("option");
+            option.value = pair[0];
+            option.textContent = pair[1];
+            position.appendChild(option);
+          });
+          position.value = item.position || "end";
+          position.addEventListener("change", function () { item.position = position.value; });
+
+          var tools = document.createElement("div");
+          tools.className = "media-actions";
+          tools.appendChild(postButton("owner.cardsDelete", t("owner.cardsDelete") || "Remove",
+            function () {
+              editingPost.media.splice(index, 1);
+              renderMedia();
+            }, "danger"));
+
+          row.appendChild(info);
+          row.appendChild(position);
+          row.appendChild(tools);
+          postMedia.appendChild(row);
+        });
+      }
+
+      function startEdit(post) {
+        editingPost = JSON.parse(JSON.stringify(post));
+        editingPost.media = editingPost.media || [];
+        postId.value = post.id;
+        postTitle.value = postsSection === "articles" ? post.title : pick(post.title);
+        postCategory.value = catKeyOf(post.tag);
+        postBody.value = postsSection === "articles" ? (post.body || "") : pick(post.text);
+        postHref.value = post.href || "";
+        postThumb.value = post.thumb || "";
+        postVideoFields.hidden = postsSection === "articles";
+        postMediaWrap.hidden = postsSection !== "articles";
+        postFormTitle.textContent = t("owner.postsEdit") || "Edit post";
+        renderMedia();
+        postForm.hidden = false;
+        postForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        postTitle.focus();
+      }
+
+      function applyPosts(body) {
+        if (!body) return;
+        posts = {
+          articles: Array.isArray(body.articles) ? body.articles : posts.articles,
+          videos: Array.isArray(body.videos) ? body.videos : posts.videos
+        };
+        renderPosts();
+        loadCards();
+      }
+
+      function deletePost(entry) {
+        if (!window.confirm(t("owner.postsConfirm") || "Delete this post?")) return;
+        // `post` is the request helper, so the item keeps another name here.
+        post("/api/owner/posts", {
+          kind: postsSection === "articles" ? "article" : "video",
+          action: "delete",
+          id: entry.id
+        }).then(function (result) {
+          if (!result.ok) { say(postStatus, "owner.failed", false); return; }
+          say(postStatus, "owner.postsDeleted", true);
+          if (editingPost && editingPost.id === entry.id) {
+            editingPost = null;
+            postForm.hidden = true;
+          }
+          applyPosts(result.body);
+        }).catch(function () { say(postStatus, "owner.failed", false); });
+      }
+
+      function renderComments() {
+        commentList.textContent = "";
+        commentEmpty.hidden = comments.length > 0;
+        comments.forEach(function (entry) {
+          var row = document.createElement("li");
+          row.className = "card-item";
+
+          var info = document.createElement("div");
+          var name = document.createElement("strong");
+          name.textContent = entry.name || "—";
+          info.appendChild(name);
+          var where = document.createElement("span");
+          where.className = "url";
+          where.textContent = "/blog/" + entry.slug + " · " +
+            (entry.status === "approved" ? (t("owner.commentsApproved") || "Visible") : (t("owner.commentsHidden") || "Hidden"));
+          info.appendChild(where);
+          var body = document.createElement("p");
+          body.textContent = entry.body;
+          info.appendChild(body);
+          row.appendChild(info);
+
+          var actions = document.createElement("div");
+          actions.className = "card-actions";
+          if (entry.status === "approved") {
+            actions.appendChild(postButton("owner.commentsHide", t("owner.commentsHide") || "Hide",
+              function () { setComment(entry, "hide"); }, "ghost"));
+          } else {
+            actions.appendChild(postButton("owner.commentsApprove", t("owner.commentsApprove") || "Approve",
+              function () { setComment(entry, "approve"); }));
+          }
+          actions.appendChild(postButton("owner.commentsDelete", t("owner.commentsDelete") || "Delete",
+            function () { setComment(entry, "delete"); }, "danger"));
+          row.appendChild(actions);
+          commentList.appendChild(row);
+        });
+      }
+
+      function setComment(entry, action) {
+        if (action === "delete" && !window.confirm(t("owner.postsConfirm") || "Delete this item?")) return;
+        post("/api/owner/comments", { id: entry.id, action: action })
+          .then(function (result) {
+            if (!result.ok) return;
+            if (action === "delete") comments = comments.filter(function (item) { return item.id !== entry.id; });
+            else entry.status = action === "hide" ? "hidden" : "approved";
+            renderComments();
+          })
+          .catch(function () { /* the list stays as it is */ });
+      }
+
+      function loadComments() {
+        fetch("/api/owner/comments", { headers: headers(), cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data) return;
+            comments = Array.isArray(data.items) ? data.items : [];
+            renderComments();
+          })
+          .catch(function () { /* the panel stays empty without data */ });
+      }
+
+      function loadPosts() {
+        fetch("/api/owner/posts", { headers: headers(), cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data) return;
+            posts = { articles: data.articles || [], videos: data.videos || [] };
+            renderPosts();
+          })
+          .catch(function () { /* the console still publishes without the list */ });
+      }
+
+      Array.prototype.forEach.call(postTabs, function (tab) {
+        tab.addEventListener("click", function () {
+          postsSection = tab.getAttribute("data-posts") || "articles";
+          Array.prototype.forEach.call(postTabs, function (other) {
+            var active = other === tab;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-selected", String(active));
+          });
+          editingPost = null;
+          postForm.hidden = true;
+          postStatus.textContent = "";
+          renderPosts();
+        });
+      });
+
+      postForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!editingPost) return;
+        var tag = catTag(postCategory.value);
+        var button = postForm.querySelector('button[type="submit"]');
+        if (!postTitle.value.trim()) { say(postStatus, "owner.publishNeedTitle", false); return; }
+        if (postsSection === "articles" && !postBody.value.trim() && !postMedia.children.length) {
+          say(postStatus, "owner.publishNeedBody", false);
+          return;
+        }
+        button.disabled = true;
+        var payload = postsSection === "articles"
+          ? {
+              kind: "article", action: "update", id: editingPost.id,
+              title: postTitle.value.trim(), body: postBody.value, tag: tag,
+              media: editingPost.media || []
+            }
+          : {
+              kind: "video", action: "update", id: editingPost.id,
+              title: postTitle.value.trim(), href: postHref.value.trim(),
+              thumb: postThumb.value.trim(), text: postBody.value, tag: tag
+            };
+        post("/api/owner/posts", payload).then(function (result) {
+          button.disabled = false;
+          if (!result.ok) {
+            say(postStatus, result.error === "missing" ? "owner.cardsMissing" :
+              result.error === "invalid" ? "owner.postsInvalid" : "owner.failed", false);
+            return;
+          }
+          say(postStatus, "owner.postsSaved", true);
+          editingPost = null;
+          postForm.hidden = true;
+          applyPosts(result.body);
+        }).catch(function () {
+          button.disabled = false;
+          say(postStatus, "owner.failed", false);
+        });
+      });
+
+      postCancel.addEventListener("click", function () {
+        editingPost = null;
+        postForm.hidden = true;
+        postStatus.textContent = "";
+      });
+
+      postMediaFile.addEventListener("change", function () {
+        var file = postMediaFile.files && postMediaFile.files[0];
+        if (!file || !editingPost) return;
+        say(postMediaStatus, "owner.publishWorking", true);
+        uploadFile(file).then(function (url) {
+          editingPost.media = editingPost.media || [];
+          editingPost.media.push({
+            url: url,
+            type: /^video\//i.test(file.type || "") ? "video" : "image",
+            position: postMediaPosition.value,
+            caption: ""
+          });
+          renderMedia();
+          say(postMediaStatus, "owner.postsMediaAdded", true);
+        }).catch(function () {
+          say(postMediaStatus, "owner.failed", false);
+        }).then(function () {
+          postMediaFile.value = "";
+        });
       });
 
       document.getElementById("signOut").addEventListener("click", function () {

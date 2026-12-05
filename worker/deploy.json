@@ -1,0 +1,14 @@
+{
+  "entrypoint": "index.js",
+  "compatibilityDate": "2026-12-01",
+  "modules": [
+    { "name": "index.js", "type": "esm", "path": "./src/index.mjs" },
+    { "name": "pages/index.html", "type": "text", "path": "./src/pages/index.html" },
+    { "name": "pages/login.html", "type": "text", "path": "./src/pages/login.html" },
+    { "name": "pages/owner.html", "type": "text", "path": "./src/pages/owner.html" },
+    { "name": "assistant.mjs", "type": "esm", "path": "./src/assistant.mjs" },
+    { "name": "skills.json", "type": "text", "path": "./src/skills.json" }
+  ],
+  "assetsDirectory": "./public",
+  "spa": false
+}

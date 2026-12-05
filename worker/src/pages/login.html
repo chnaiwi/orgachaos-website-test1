@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://orgachaos.freebuff.site/login" />
+  <link rel="icon" href="brand/orgachaos-mark.svg" type="image/svg+xml" />
+  <meta name="description" content="Sign in to OrgaChaos to use the site's components, videos, and stories." data-i18n-content="meta.login.desc" />
+  <title data-i18n="meta.login.title">Sign in — OrgaChaos</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("orgachaos.lang");
+        var lang = saved === "ar" || saved === "en" ? saved : (/^ar/i.test(navigator.language || "") ? "ar" : "en");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (error) { /* ignore */ }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17253b;
+      --muted: #5e6a7e;
+      --paper: #f8f7f3;
+      --white: #fff;
+      --orange: #e8611f;
+      --orange-ink: #bf4a17;
+      --blue: #1d7898;
+      --line: #e8e6df;
+      --radius: 28px;
+      --shadow: 0 18px 50px rgba(23, 37, 59, .12);
+      --field: #fbfaf6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+    .skip-link {
+      position: absolute;
+      top: -70px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 700;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    header {
+      position: relative;
+      z-index: 3;
+      border-bottom: 1px solid rgba(232, 230, 223, .8);
+      background: rgba(248, 247, 243, .86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.04em; font-size: 1.25rem; }
+    .brand img { width: 43px; height: 43px; }
+    .brand span span { color: var(--orange); }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      font-size: .9rem;
+      font-weight: 700;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .back:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+
+    main { position: relative; overflow: hidden; padding: 56px 0 72px; }
+    .bg-circle { position: absolute; border-radius: 50%; filter: blur(4px); opacity: .55; pointer-events: none; }
+    .bg1 { width: 330px; height: 330px; top: -110px; left: -90px; background: radial-gradient(circle at 35% 35%, #ffd7b5, transparent 70%); }
+    .bg2 { width: 400px; height: 400px; bottom: -170px; right: -120px; background: radial-gradient(circle at 60% 40%, #bfe1e8, transparent 70%); }
+    .bg3 { width: 220px; height: 220px; top: 45%; left: 6%; background: radial-gradient(circle at 50% 50%, #ebe5ff, transparent 72%); }
+
+    .auth-wrapper { position: relative; display: grid; place-items: center; }
+    .auth-card {
+      position: relative;
+      width: min(460px, 100%);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 38px 34px 30px;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(140deg, #ffe6d2, #dcefF2);
+      color: var(--orange-ink);
+      margin-bottom: 16px;
+    }
+    .logo svg { width: 24px; height: 24px; }
+
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.4rem); line-height: 1.1; letter-spacing: -.05em; }
+    .subtitle { margin: 6px 0 24px; color: var(--muted); font-size: .95rem; }
+
+    .input-group { position: relative; margin-bottom: 16px; }
+    .input-group input {
+      width: 100%;
+      padding: 22px 46px 10px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: var(--field);
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .input-group input:hover { border-color: #d8d5ca; }
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(29, 120, 152, .14);
+    }
+    .input-group label {
+      position: absolute;
+      left: 16px;
+      top: 17px;
+      color: var(--muted);
+      font-size: .95rem;
+      pointer-events: none;
+      transition: transform .18s ease, font-size .18s ease, color .18s ease;
+    }
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      transform: translateY(-9px);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .input-group input:not(:focus):not(:placeholder-shown) + label { color: var(--muted); }
+
+    .password-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .password-toggle:hover { background: #f1efe8; color: var(--ink); }
+    .password-toggle svg { width: 19px; height: 19px; }
+    [hidden] { display: none !important; }
+    .form-note { margin: 0 0 14px; font-size: .85rem; font-weight: 700; color: #b3401a; }
+    .form-note.is-ok { color: var(--blue, #1d7898); }
+    .input-group input[readonly] { color: #5e6a7e; }
+
+    .main-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .main-btn:hover { background: var(--orange-ink); transform: translateY(-2px); }
+
+    footer { padding: 24px 0 34px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      main { padding: 34px 0 52px; }
+      .auth-card { padding: 28px 22px 24px; }
+      .nav { height: auto; min-height: 68px; flex-wrap: wrap; padding-block: 10px; row-gap: 6px; }
+      .brand { font-size: 1.1rem; }
+      .brand img { width: 36px; height: 36px; }
+      .back { padding: 8px 13px; font-size: .82rem; }
+      .logo { width: 48px; height: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .main-btn:hover { transform: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="i18n.css" />
+  <link rel="stylesheet" href="agent.css" />
+  <script src="i18n.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" data-i18n-attr="aria-label:brand.home" aria-label="OrgaChaos home">
+        <img width="43" height="43" data-i18n-alt="brand.logoAlt" alt="OrgaChaos logo" src="brand/orgachaos-mark.svg" />
+        <span>Orga<span>Chaos</span></span>
+      </a>
+      <div class="nav-side">
+        <button type="button" class="lang-switch" data-lang-toggle aria-label="التبديل إلى العربية" title="التبديل إلى العربية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span data-lang-label>English</span>
+        </button>
+        <a class="back" href="index.html"><span class="flip-rtl" aria-hidden="true">←</span> <span data-i18n="login.back">Back to site</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="bg-circle bg1" aria-hidden="true"></div>
+    <div class="bg-circle bg2" aria-hidden="true"></div>
+    <div class="bg-circle bg3" aria-hidden="true"></div>
+
+    <div class="wrap auth-wrapper">
+      <div class="auth-card" id="authCard">
+        <section class="login-panel" aria-labelledby="login-title">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h1 id="login-title" data-i18n="login.welcome">Welcome</h1>
+          <p class="subtitle" data-i18n="login.subtitle">Login to continue your journey</p>
+          <p class="form-note is-ok" id="loginHint" hidden></p>
+
+          <form>
+            <div class="input-group">
+              <input type="email" id="loginEmail" placeholder=" " autocomplete="email" required>
+              <label for="loginEmail" data-i18n="login.email">Email Address</label>
+            </div>
+
+            <div class="input-group">
+              <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password" required>
+              <label for="loginPassword" data-i18n="login.password">Password</label>
+              <button type="button" class="password-toggle" data-toggle-password data-i18n-attr="aria-label:login.showPassword" aria-controls="loginPassword" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a16.6 16.6 0 0 1-3.2 4.1"/><path d="M6.4 7.6A16.4 16.4 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 4.1-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+
+            <div class="input-group" data-setup-only hidden>
+              <input type="password" id="loginConfirm" placeholder=" " autocomplete="new-password">
+              <label for="loginConfirm" data-i18n="login.confirm">Confirm Password</label>
+            </div>
+
+            <p class="form-note" id="loginNote" role="status" hidden></p>
+
+            <button type="submit" class="main-btn" data-i18n="login.submit">Login</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> <span data-i18n="login.footer">OrgaChaos. Organized Chaos ✦</span></div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const card = document.getElementById("authCard");
+
+    card.querySelectorAll("[data-toggle-password]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const input = document.getElementById(button.getAttribute("aria-controls"));
+        const hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        button.setAttribute("aria-pressed", String(hidden));
+        const labels = {
+          en: { show: "Show password", hide: "Hide password" },
+          ar: { show: "إظهار كلمة المرور", hide: "إخفاء كلمة المرور" }
+        };
+        const lang = window.OrgaI18n ? window.OrgaI18n.lang : "en";
+        button.setAttribute("aria-label", hidden ? labels[lang].hide : labels[lang].show);
+        button.querySelector(".icon-eye").style.display = hidden ? "none" : "block";
+        button.querySelector(".icon-eye-off").style.display = hidden ? "block" : "none";
+      });
+    });
+
+    // --- Owner sign-in / first-time owner password ---------------------------
+    const ownerForm = document.querySelector(".login-panel form");
+    const ownerEmail = document.getElementById("loginEmail");
+    const ownerPassword = document.getElementById("loginPassword");
+    const ownerConfirm = document.getElementById("loginConfirm");
+    const ownerNote = document.getElementById("loginNote");
+    const ownerSubmit = ownerForm.querySelector('button[type="submit"]');
+    let setupMode = false;
+
+    // A plain sign-in returns to the site itself; the console links back to
+    // this page with ?next=owner.html when its own gate sent the owner here.
+    let nextPage = new URLSearchParams(location.search).get("next") || "index.html";
+    if (!/^[a-z0-9._-]+\.html$/i.test(nextPage)) nextPage = "index.html";
+
+    const ownerWords = {
+      en: {
+        short: "Use at least 8 characters.",
+        mismatch: "The two passwords are different.",
+        wrong: "Wrong email or password.",
+        email: "This email is not the owner email.",
+        already: "An owner password already exists. Sign in instead.",
+        many: "Too many attempts. Wait a few minutes.",
+        blocked: "The server refused the request. Reload the page and try again.",
+        offline: "The server did not answer. Try again.",
+        created: "Password created. Opening the site…",
+        signed: "Signed in. Opening the site…",
+        expired: "Your session ended. Sign in again."
+      },
+      ar: {
+        short: "استخدم 8 أحرف على الأقل.",
+        mismatch: "كلمتا السر مختلفتان.",
+        wrong: "البريد الإلكتروني أو كلمة السر غير صحيحة.",
+        email: "هذا البريد ليس بريد المالك.",
+        already: "كلمة سر المالك موجودة بالفعل. سجّل الدخول.",
+        many: "محاولات كثيرة. انتظر بضع دقائق.",
+        blocked: "رفض الخادم الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.",
+        offline: "لم يستجب الخادم. حاول مرة أخرى.",
+        created: "تم إنشاء كلمة السر. جارٍ فتح الموقع…",
+        signed: "تم تسجيل الدخول. جارٍ فتح الموقع…",
+        expired: "انتهت جلستك. سجّل الدخول من جديد."
+      }
+    };
+
+    function ownerLang() {
+      return window.OrgaI18n ? window.OrgaI18n.lang : "en";
+    }
+    function ownerNote_show(key, ok) {
+      const words = ownerWords[ownerLang()] || ownerWords.en;
+      ownerNote.hidden = false;
+      ownerNote.textContent = words[key] || "";
+      ownerNote.classList.toggle("is-ok", !!ok);
+    }
+
+    function ownerText(key, fallback) {
+      var text = window.OrgaI18n && window.OrgaI18n.t ? window.OrgaI18n.t(key) : "";
+      return text || fallback;
+    }
+
+    function enterSetup(email) {
+      if (setupMode) return;
+      setupMode = true;
+      ownerConfirm.parentElement.hidden = false;
+      ownerConfirm.required = true;
+      ownerEmail.value = email || "";
+      ownerEmail.readOnly = true;
+      ownerPassword.setAttribute("autocomplete", "new-password");
+
+      const title = document.getElementById("login-title");
+      const subtitle = document.querySelector(".login-panel .subtitle");
+      const passwordLabel = document.querySelector('label[for="loginPassword"]');
+      const confirmLabel = document.querySelector('label[for="loginConfirm"]');
+      const hint = document.getElementById("loginHint");
+
+      title.setAttribute("data-i18n", "owner.setupTitle");
+      subtitle.setAttribute("data-i18n", "owner.setupSubtitle");
+      ownerSubmit.setAttribute("data-i18n", "owner.setupSubmit");
+      title.textContent = ownerText("owner.setupTitle", "Set the owner password");
+      subtitle.textContent = ownerText("owner.setupSubtitle", "This password is the only key to the owner console");
+      ownerSubmit.textContent = ownerText("owner.setupSubmit", "Create the owner password");
+
+      if (passwordLabel) {
+        passwordLabel.setAttribute("data-i18n", "login.newPassword");
+        passwordLabel.textContent = ownerText("login.newPassword", "New password");
+      }
+      if (confirmLabel) {
+        confirmLabel.setAttribute("data-i18n", "owner.confirm");
+        confirmLabel.textContent = ownerText("owner.confirm", "Confirm new password");
+      }
+      if (hint) {
+        hint.hidden = false;
+        hint.setAttribute("data-i18n", "owner.setupHint");
+        hint.textContent = ownerText("owner.setupHint",
+          "No owner password exists yet. Type the password you want in the two fields below, then create it.");
+      }
+    }
+
+    function applyOwnerState(data) {
+      if (!data) return;
+      if (data.signedIn) {
+        location.replace(nextPage);
+        return;
+      }
+      if (data.configured === false) enterSetup(data.email);
+    }
+
+    // The server bakes this in while no owner password exists, so the setup
+    // fields are there at once, before and even without the fetch below.
+    if (new URLSearchParams(location.search).get("again") === "1") {
+      ownerNote_show("expired", false);
+    }
+
+    if (window.OWNER_STATE) applyOwnerState(window.OWNER_STATE);
+
+    fetch("/api/owner/status", { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (response) { return response.json(); })
+      .then(applyOwnerState)
+      .catch(function () { /* the form reports its own failures */ });
+
+    ownerForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const password = ownerPassword.value;
+      if (setupMode) {
+        if (password.length < 8) { ownerNote_show("short", false); return; }
+        if (password !== ownerConfirm.value) { ownerNote_show("mismatch", false); return; }
+      }
+      ownerSubmit.disabled = true;
+      ownerNote.hidden = true;
+      fetch(setupMode ? "/api/owner/setup" : "/api/owner/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: ownerEmail.value.trim(), password: password, confirm: ownerConfirm.value })
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            if (response.ok) {
+              ownerNote_show(setupMode ? "created" : "signed", true);
+              // In a preview panel the site runs inside another site's frame,
+              // where the session cookie is never sent. The same token goes to
+              // the next page in the URL fragment (never sent to the server),
+              // so the owner console works there without any storage.
+              const token = typeof body.token === "string" ? body.token : "";
+              location.replace(nextPage + (token ? "#oc=" + encodeURIComponent(token) : ""));
+              return;
+            }
+            const keys = { short: "short", mismatch: "mismatch", email: "email", already: "already",
+              "too-many": "many", denied: "wrong", setup: "already",
+              "cross-origin": "blocked", locked: "blocked", invalid: "blocked" };
+            ownerNote_show(keys[body.error] || "blocked", false);
+            ownerSubmit.disabled = false;
+          });
+        })
+        .catch(function () {
+          ownerNote_show("offline", false);
+          ownerSubmit.disabled = false;
+        });
+    });
+  </script>
+  <script src="/agent.js" defer></script>
+</body>
+</html>

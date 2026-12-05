@@ -4,8 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f8f7f3" />
-  <link rel="icon" href="brand/orgachaos-mark.svg" />
+  <link rel="icon" href="brand/orgachaos-mark.svg" type="image/svg+xml" />
   <meta name="description" content="OrgaChaos — organized ideas, creative chaos. Watch videos and read the latest stories." data-i18n-content="meta.home.desc" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://orgachaos.freebuff.site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OrgaChaos" />
+  <meta property="og:title" content="OrgaChaos — Organized Chaos" />
+  <meta property="og:description" content="Organized ideas, creative chaos: videos and stories about crafts, repairs, movement, books, apps and games." />
+  <meta property="og:url" content="https://orgachaos.freebuff.site/" />
+  <meta property="og:image" content="https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OrgaChaos — Organized Chaos" />
+  <meta name="twitter:description" content="Organized ideas, creative chaos: videos and stories about crafts, repairs, movement, books, apps and games." />
+  <meta name="twitter:image" content="https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" />
+  <link rel="preload" as="image" href="brand/orgachaos-logo-580.webp" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "OrgaChaos",
+      "alternateName": "فوضى منظمة",
+      "url": "https://orgachaos.freebuff.site/",
+      "inLanguage": ["ar", "en"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "OrgaChaos",
+        "logo": { "@type": "ImageObject", "url": "https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" }
+      }
+    }
+  </script>
   <title data-i18n="meta.home.title">OrgaChaos — Organized Chaos</title>
   <script>
     (function () {
@@ -164,6 +194,7 @@
     .card h3 { margin: 8px 0; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; text-wrap: balance; }
     .card p { margin: 0; color: var(--muted); font-size: .93rem; }
     .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; color: var(--muted); font-size: .82rem; }
+    .meta .when { font-variant-numeric: tabular-nums; }
 
     .about {
       background: var(--ink);
@@ -177,7 +208,10 @@
     }
     .about p { color: #c4ccda; max-width: 650px; margin-bottom: 0; }
     .about .eyebrow { color: #ffb27f; }
-    .about-mark { width: 110px; height: 110px; object-fit: contain; }
+    /* The signature used on the dark card: the attached artwork keeps its
+       orange/navy ink and its thin white outline, so the navy «منظمة» stays
+       readable against the ink background. Light areas keep the plain logo. */
+    .about-signature { width: clamp(170px, 20vw, 230px); height: auto; justify-self: end; }
 
     /* A card or social button with no real URL stays hidden (href="#"). A
        published article lives on this site, so its own /blog/... link shows. */
@@ -188,8 +222,76 @@
     .socials a { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 700; transition: border-color .2s, color .2s; }
     .socials a:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
 
+    /* Category shortcuts, the blog filter and its search box. */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .cats-section { padding-top: 0; }
+    .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+    .cat {
+      display: grid;
+      gap: 6px;
+      padding: 20px;
+      text-align: start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .cat:hover { transform: translateY(-3px); border-color: var(--orange); box-shadow: var(--shadow); }
+    .cat-icon { font-size: 1.55rem; line-height: 1; }
+    .cat-name { font-weight: 800; font-size: 1rem; letter-spacing: -.02em; }
+    .cat-note { color: var(--muted); font-size: .84rem; }
+    .blog-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .chip:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .search input {
+      width: min(260px, 72vw);
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+    }
+    .search input:focus { outline: 3px solid rgba(29, 120, 152, .25); border-color: var(--blue); }
+    .filter-count { margin: 0 0 18px; color: var(--muted); font-size: .85rem; }
+    .cards-empty { margin: 0; padding: 26px; text-align: center; color: var(--muted); background: var(--white); border: 1px dashed var(--line); border-radius: 18px; }
+    .follow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 34px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .follow h2 { margin-top: 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .follow p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+    .follow .socials { margin-top: 0; }
+
     footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .9rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-weight: 700; }
+    .footer-links a:hover { color: var(--orange-ink); }
 
     .site-notice { background: var(--ink); color: var(--white); font-size: .9rem; font-weight: 700; }
     .site-notice p { margin: 0; padding: 11px 0; text-align: center; text-wrap: pretty; }
@@ -201,7 +303,13 @@
       .hero { grid-template-columns: 1fr; padding: 55px 0 65px; gap: 35px; }
       .hero-art { min-height: 330px; }
       .section-head { align-items: start; flex-direction: column; }
-      .about { padding: 32px; }
+      .about { padding: 32px; grid-template-columns: 1fr; gap: 22px; }
+      .about-signature { width: min(260px, 80%); justify-self: start; }
+      .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      /* An odd fifth card spans the row instead of leaving half a row empty. */
+      .cats > .cat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .cat { padding: 16px; }
+      .follow { padding: 24px; }
     }
     /* Owner notifications: the bell and its list are built by script, only
        for the owner, so a visitor never sees them in the page. */
@@ -313,7 +421,7 @@
       .brand img { width: 36px; height: 36px; }
       section { padding: 58px 0; }
       .about { grid-template-columns: 1fr; }
-      .about-mark { width: 78px; height: 78px; }
+      .about-signature { width: min(245px, 88%); }
       /* A narrow art box would put the stickers on top of the logo: give the
          box room and cap the mark so both corners stay clear. */
       .hero-art { min-height: 420px; }
@@ -342,7 +450,7 @@
   </style>
   <link rel="stylesheet" href="i18n.css" />
   <link rel="stylesheet" href="agent.css?v=8" />
-  <script src="i18n.js?v=7" defer></script>
+  <script src="i18n.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -357,7 +465,9 @@
         <a href="#videos" data-for="videos" data-i18n="nav.videos">Videos</a>
         <a href="#blog" data-for="blog" data-i18n="nav.blog">Blog</a>
         <a href="#about" data-i18n="nav.about">About</a>
-        <a href="login.html" data-i18n="nav.signin">Sign in</a>
+        <!-- Owner-only: hidden for visitors; the script below reveals it after
+             a real owner sign-in. The console stays reachable at /owner.html. -->
+        <a href="login.html" data-i18n="nav.signin" data-owner-link hidden>Sign in</a>
       </nav>
       <button type="button" class="lang-switch" data-lang-toggle aria-label="التبديل إلى العربية" title="التبديل إلى العربية">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
@@ -379,14 +489,54 @@
         <div class="hero-actions">
           <a class="button" href="#videos" data-for="videos"><span data-i18n="hero.ctaVideos">Explore videos</span> <span class="flip-rtl" aria-hidden="true">→</span></a>
           <a class="button secondary" href="#blog" data-for="blog" data-i18n="hero.ctaBlog">Read the blog</a>
+          <button class="button secondary" type="button" data-ask-orgabot data-i18n="hero.askBot">Ask OrgaBot</button>
         </div>
       </div>
       <div class="hero-art">
         <span class="sticker one" aria-hidden="true" data-i18n="hero.sticker1">Creativity in motion</span>
-        <img class="hero-logo" width="290" height="299" data-i18n-alt="brand.heroAlt" alt="OrgaChaos — Organized Chaos logo" src="brand/orgachaos-logo.webp" />
+        <img class="hero-logo" width="290" height="299" data-i18n-alt="brand.heroAlt" alt="OrgaChaos — Organized Chaos logo" src="brand/orgachaos-logo-580.webp" fetchpriority="high" decoding="async" />
         <span class="sticker two" aria-hidden="true" data-i18n="hero.sticker2">Curiosity welcome ✦</span>
       </div>
     </div>
+
+    <section id="categories" class="cats-section" aria-labelledby="catsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="cats.eyebrow">Pick a corner</div>
+            <h2 id="catsTitle" data-i18n="cats.title">Five corners of one chaos</h2>
+          </div>
+          <p data-i18n="cats.desc">Jump straight to what you came for: making something by hand, fixing a device, moving your body, opening a book, or finding an app worth your time.</p>
+        </div>
+        <div class="cats" role="group" data-i18n-attr="aria-label:cats.label" aria-label="Content categories">
+          <button type="button" class="cat" data-cat="crafts" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">🛠️</span>
+            <span class="cat-name" data-i18n="cat.crafts">Crafts</span>
+            <span class="cat-note" data-i18n="cat.craftsNote">Handmade projects, recycling and slow making.</span>
+          </button>
+          <button type="button" class="cat" data-cat="repair" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">⚡</span>
+            <span class="cat-name" data-i18n="cat.repair">Device repair</span>
+            <span class="cat-note" data-i18n="cat.repairNote">Fix it yourself, step by step.</span>
+          </button>
+          <button type="button" class="cat" data-cat="sport" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">💪</span>
+            <span class="cat-name" data-i18n="cat.sport">Sport &amp; movement</span>
+            <span class="cat-note" data-i18n="cat.sportNote">Practical training and everyday energy.</span>
+          </button>
+          <button type="button" class="cat" data-cat="books" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">📚</span>
+            <span class="cat-name" data-i18n="cat.books">Books &amp; knowledge</span>
+            <span class="cat-note" data-i18n="cat.booksNote">Ideas worth slowing down for.</span>
+          </button>
+          <button type="button" class="cat" data-cat="apps" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">📱</span>
+            <span class="cat-name" data-i18n="cat.apps">Apps &amp; games</span>
+            <span class="cat-note" data-i18n="cat.appsNote">Useful apps and games worth your time.</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <section id="videos" data-group>
       <div class="wrap">
@@ -403,7 +553,7 @@
       </div>
     </section>
 
-    <section id="blog" data-group>
+    <section id="blog">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -412,8 +562,24 @@
           </div>
           <p data-i18n="blog.desc">Thoughts, guides, and discoveries worth slowing down for.</p>
         </div>
+        <div class="blog-tools">
+          <div class="filters" role="group" data-i18n-attr="aria-label:blog.filterLabel" aria-label="Filter posts by category">
+            <button type="button" class="chip is-active" data-cat="all" aria-pressed="true" aria-controls="blogCards" data-i18n="cat.all">All</button>
+            <button type="button" class="chip" data-cat="crafts" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.crafts">Crafts</button>
+            <button type="button" class="chip" data-cat="repair" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.repair">Device repair</button>
+            <button type="button" class="chip" data-cat="sport" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.sport">Sport &amp; movement</button>
+            <button type="button" class="chip" data-cat="books" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.books">Books &amp; knowledge</button>
+            <button type="button" class="chip" data-cat="apps" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.apps">Apps &amp; games</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden" data-i18n="blog.searchLabel">Search the blog</span>
+            <input id="blogSearch" type="search" placeholder="Search posts…" data-i18n-attr="placeholder:blog.searchPlaceholder" aria-controls="blogCards" autocomplete="off" />
+          </label>
+        </div>
+        <p class="filter-count" id="blogCount" role="status" aria-live="polite"></p>
         <!-- Same list, managed in the owner console. -->
-        <div class="cards" data-cards="blog"></div>
+        <div class="cards" id="blogCards" data-cards="blog"></div>
+        <p class="cards-empty" id="blogEmpty" hidden></p>
       </div>
     </section>
 
@@ -428,14 +594,25 @@
               articles, and creative projects that turn everyday tangles into
               something interesting, useful, or simply fun.
             </p>
-            <!-- Each channel needs its real profile URL; empty ones stay hidden. -->
-            <div class="socials" id="socials" data-group>
-              <a href="#" data-link data-i18n-attr="aria-label:about.youtube" data-i18n="about.youtubeLabel" aria-label="OrgaChaos on YouTube">YouTube ↗</a>
-              <a href="#" data-link data-i18n-attr="aria-label:about.instagram" data-i18n="about.instagramLabel" aria-label="OrgaChaos on Instagram">Instagram ↗</a>
-              <a href="#" data-link data-i18n-attr="aria-label:about.tiktok" data-i18n="about.tiktokLabel" aria-label="OrgaChaos on TikTok">TikTok ↗</a>
-            </div>
           </div>
-          <img class="about-mark" width="110" height="113" alt="" aria-hidden="true" src="brand/orgachaos-logo.webp" />
+          <img class="about-signature" width="230" height="237" alt="" aria-hidden="true" loading="lazy" decoding="async" src="brand/orgachaos-signature-dark.webp" />
+        </div>
+      </div>
+    </section>
+
+    <section id="follow">
+      <div class="wrap">
+        <div class="follow">
+          <div>
+            <div class="eyebrow" data-i18n="follow.eyebrow">Stay close</div>
+            <h2 data-i18n="follow.title">Watch the chaos come to life.</h2>
+            <p data-i18n="follow.desc">The videos are where the projects actually happen. The only channel we can confirm today is YouTube, so that is the one link here — no invented profiles.</p>
+          </div>
+          <!-- The only real profile link OrgaChaos has today. Instagram and
+               TikTok were placeholders with no address, so they are not shown. -->
+          <div class="socials" id="socials" data-group>
+            <a href="https://youtu.be/vnXPYNEobt4" data-link target="_blank" rel="noopener" data-i18n-attr="aria-label:follow.youtube" data-i18n="follow.youtube" aria-label="Watch OrgaChaos on YouTube">Watch on YouTube ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -444,7 +621,13 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© <span id="year">2026</span> <span data-i18n="footer.rights">OrgaChaos. All rights reserved.</span></span>
-      <a href="owner.html" data-i18n="footer.owner">Owner console</a>
+      <div class="footer-links" role="navigation" data-i18n-attr="aria-label:footer.label" aria-label="Footer links">
+        <a href="#categories" data-i18n="nav.categories">Categories</a>
+        <a href="#videos" data-for="videos" data-i18n="nav.videos">Videos</a>
+        <a href="#blog" data-i18n="nav.blog">Blog</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="https://youtu.be/vnXPYNEobt4" target="_blank" rel="noopener" data-i18n="footer.youtube">YouTube ↗</a>
+      </div>
       <span data-i18n="footer.tag">Organized Chaos ✦</span>
     </div>
   </footer>
@@ -483,7 +666,6 @@
       // with no real http(s) link is hidden, together with every navigation or
       // hero control that points at it, so no visitor can reach an empty
       // section or a dead link.
-      var CARD_SECTIONS = ["videos", "blog"];
       var boxes = {
         videos: document.querySelector('[data-cards="videos"]'),
         blog: document.querySelector('[data-cards="blog"]')
@@ -495,6 +677,18 @@
       };
       var cards = { videos: [], blog: [] };
       var articles = [];
+      // The five corners the site is about. A post joins a corner through its
+      // tag (set in the owner console) or, failing that, its title.
+      var CATS = [
+        { key: "crafts", ar: "الحرف اليدوية", en: "Crafts", words: "حرف يدوية craft handmade" },
+        { key: "repair", ar: "صيانة الأجهزة", en: "Device repair", words: "صيانة إصلاح repair fix device" },
+        { key: "sport", ar: "الرياضة والحركة", en: "Sport & movement", words: "رياضة حركة sport fitness movement" },
+        { key: "books", ar: "الكتب والمعرفة", en: "Books & knowledge", words: "كتب قراءة معرفة book reading knowledge" },
+        { key: "apps", ar: "التطبيقات والألعاب", en: "Apps & games", words: "تطبيقات ألعاب app apps game games" }
+      ];
+      var activeCat = "all";
+      var query = "";
+      var blogItems = [];
 
       function lang() {
         return (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
@@ -562,6 +756,16 @@
         if (text) body.appendChild(node("p", "", text));
 
         var foot = node("div", "meta");
+        if (card.when) {
+          var when = node("span", "when", card.when);
+          if (card.iso) {
+            var time = node("time", "", card.when);
+            time.dateTime = card.iso;
+            when.textContent = "";
+            when.appendChild(time);
+          }
+          foot.appendChild(when);
+        }
         var words = meta[section] || {};
         foot.appendChild(node("span", "", label(words.label, words.fallback)));
         var arrow = node("span", "", words.arrow || "↗");
@@ -574,32 +778,151 @@
         return link;
       }
 
+      function articleDate(article) {
+        if (!article.created) return { when: "", iso: "" };
+        var date = new Date(Number(article.created) * 1000);
+        var when = "";
+        try {
+          when = date.toLocaleDateString(lang() === "ar" ? "ar-DZ" : "en-GB", {
+            year: "numeric", month: "long", day: "numeric", timeZone: "Africa/Algiers"
+          });
+        } catch (error) { when = ""; }
+        return { when: when, iso: date.toISOString() };
+      }
+
       function articleNode(article) {
+        var code = lang() === "ar" ? "ar" : "en";
         var body = String(article.body || "").replace(/^#+\s*/gm, "").replace(/\s+/g, " ").trim();
+        // English visitors see the English card title and excerpt; the article
+        // itself keeps the language and text it was written in.
+        var title = code === "en" ? (article.titleEn || article.title) : article.title;
+        var text = code === "en"
+          ? (article.excerptEn || article.excerpt || body)
+          : (article.excerpt || body);
+        var date = articleDate(article);
         return cardNode("blog", {
-          href: "/blog/" + encodeURIComponent(article.slug),
-          title: article.title,
-          text: body.slice(0, 170),
+          // The story card opens the exact published article address.
+          href: (location.origin || "") + "/blog/" + encodeURIComponent(article.slug),
+          title: title,
+          text: text.slice(0, 170),
           thumb: article.image || "",
-          tag: article.lang === "ar" ? "مقال" : "Article"
+          when: date.when,
+          iso: date.iso,
+          tag: article.tag && (article.tag.ar || article.tag.en)
+            ? article.tag
+            : (article.lang === "ar" ? "مقال" : "Article")
         });
       }
 
+      function fold(text) {
+        return String(text || "")
+          .toLowerCase()
+          .replace(/[\u064B-\u0652\u0640]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function categoryOf(tag, title) {
+        var tagged = fold(pick(tag));
+        var titled = fold(pick(title));
+        for (var i = 0; i < CATS.length; i++) {
+          var cat = CATS[i];
+          var names = [fold(cat.ar), fold(cat.en)].concat(cat.words.split(" "));
+          for (var j = 0; j < names.length; j++) {
+            if (!names[j]) continue;
+            if (tagged.indexOf(names[j]) !== -1) return cat.key;
+          }
+          // Without a category tag, a clear word in the title still counts.
+          if (!tagged && titled.indexOf(fold(cat.ar)) !== -1) return cat.key;
+        }
+        return "other";
+      }
+
+      function applyFilter() {
+        var shown = 0;
+        blogItems.forEach(function (item) {
+          var matches = (activeCat === "all" || item.cat === activeCat) &&
+            (!query || item.text.indexOf(query) !== -1);
+          item.node.hidden = !matches;
+          if (matches) shown += 1;
+        });
+        var empty = document.getElementById("blogEmpty");
+        if (empty) {
+          empty.hidden = shown > 0;
+          if (!shown) {
+            var key = blogItems.length ? "blog.noMatch" : "blog.empty";
+            empty.textContent = label(key, key === "blog.empty"
+              ? "Nothing has been published here yet."
+              : "Nothing matches this filter yet.");
+          }
+        }
+        var count = document.getElementById("blogCount");
+        if (count) count.textContent = label("blog.showing", "Showing") + " " + shown;
+      }
+
       function render() {
-        CARD_SECTIONS.forEach(function (section) {
-          var box = boxes[section];
-          if (!box) return;
-          while (box.firstChild) box.removeChild(box.firstChild);
-          (cards[section] || []).forEach(function (card) {
-            box.appendChild(cardNode(section, card));
+        var blogBox = boxes.blog;
+        if (blogBox) {
+          while (blogBox.firstChild) blogBox.removeChild(blogBox.firstChild);
+        }
+        blogItems = [];
+        (cards.blog || []).forEach(function (card) {
+          var node = cardNode("blog", card);
+          if (blogBox) blogBox.appendChild(node);
+          blogItems.push({
+            node: node,
+            cat: categoryOf(card.tag, card.title),
+            text: fold([pick(card.title), pick(card.tag), pick(card.text)].join(" "))
           });
-          if (section === "blog") {
-            articles.forEach(function (article) {
-              box.appendChild(articleNode(article));
-            });
+        });
+        articles.forEach(function (article) {
+          var node = articleNode(article);
+          if (blogBox) blogBox.appendChild(node);
+          blogItems.push({
+            node: node,
+            cat: categoryOf(article.tag, article.title),
+            text: fold([article.title, pick(article.tag), article.body].join(" "))
+          });
+        });
+
+        var videoBox = boxes.videos;
+        if (videoBox) {
+          while (videoBox.firstChild) videoBox.removeChild(videoBox.firstChild);
+          (cards.videos || []).forEach(function (card) {
+            videoBox.appendChild(cardNode("videos", card));
+          });
+        }
+
+        applyFilter();
+        applyGroups();
+      }
+
+      function setCat(value) {
+        activeCat = value || "all";
+        Array.prototype.forEach.call(document.querySelectorAll(".chip[data-cat]"), function (chip) {
+          var on = chip.getAttribute("data-cat") === activeCat;
+          chip.classList.toggle("is-active", on);
+          chip.setAttribute("aria-pressed", String(on));
+        });
+        applyFilter();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"), function (control) {
+        control.addEventListener("click", function () {
+          setCat(control.getAttribute("data-cat"));
+          var blog = document.getElementById("blog");
+          if (blog && control.classList.contains("cat")) {
+            blog.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
-        applyGroups();
+      });
+
+      var searchBox = document.getElementById("blogSearch");
+      if (searchBox) {
+        searchBox.addEventListener("input", function () {
+          query = fold(searchBox.value);
+          applyFilter();
+        });
       }
 
       document.addEventListener("orga:lang", render);
@@ -676,15 +999,37 @@
         .then(function (response) { return response.ok ? response.json() : null; })
         .then(function (data) {
           if (!data || !data.signedIn) return;
-          var link = document.querySelector('nav a[href="login.html"]');
+          var link = document.querySelector("nav [data-owner-link]");
           if (link) {
+            link.hidden = false;
             link.href = "owner.html" + (token ? "#oc=" + encodeURIComponent(token) : "");
             link.setAttribute("data-i18n", "nav.console");
             link.textContent = consoleLabel();
           }
           loadAgent();
         })
-        .catch(function () { /* visitors keep the sign-in link */ });
+        .catch(function () { /* visitors keep the owner links hidden */ });
+    })();
+  </script>
+  <script>
+    (function () {
+      // One obvious way in: the home page button opens the OrgaBot panel that
+      // the assistant script already builds. It may load a moment later, so the
+      // click waits for the launcher instead of failing silently.
+      function openAgent(attempts) {
+        var launcher = document.getElementById("ocAgentBtn");
+        if (launcher) {
+          launcher.click();
+          return;
+        }
+        if (attempts > 0) setTimeout(function () { openAgent(attempts - 1); }, 250);
+      }
+      document.addEventListener("click", function (event) {
+        var control = event.target.closest ? event.target.closest("[data-ask-orgabot]") : null;
+        if (!control) return;
+        event.preventDefault();
+        openAgent(20);
+      });
     })();
   </script>
   <script>

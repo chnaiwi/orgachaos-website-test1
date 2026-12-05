@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <link rel="icon" href="brand/orgachaos-mark.svg" type="image/svg+xml" />
+  <meta name="description" content="OrgaChaos — organized ideas, creative chaos. Watch videos and read the latest stories." data-i18n-content="meta.home.desc" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://orgachaos.freebuff.site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OrgaChaos" />
+  <meta property="og:title" content="OrgaChaos — Organized Chaos" />
+  <meta property="og:description" content="Organized ideas, creative chaos: videos and stories about crafts, repairs, movement, books, apps and games." />
+  <meta property="og:url" content="https://orgachaos.freebuff.site/" />
+  <meta property="og:image" content="https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OrgaChaos — Organized Chaos" />
+  <meta name="twitter:description" content="Organized ideas, creative chaos: videos and stories about crafts, repairs, movement, books, apps and games." />
+  <meta name="twitter:image" content="https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" />
+  <link rel="preload" as="image" href="brand/orgachaos-logo-580.webp" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "OrgaChaos",
+      "alternateName": "فوضى منظمة",
+      "url": "https://orgachaos.freebuff.site/",
+      "inLanguage": ["ar", "en"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "OrgaChaos",
+        "logo": { "@type": "ImageObject", "url": "https://orgachaos.freebuff.site/brand/orgachaos-logo.webp" }
+      }
+    }
+  </script>
+  <title data-i18n="meta.home.title">OrgaChaos — Organized Chaos</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("orgachaos.lang");
+        var lang = saved === "ar" || saved === "en" ? saved : (/^ar/i.test(navigator.language || "") ? "ar" : "en");
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (error) { /* ignore */ }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17253b;
+      --muted: #5e6a7e;
+      --paper: #f8f7f3;
+      --white: #fff;
+      --orange: #e8611f;
+      --orange-ink: #bf4a17;
+      --blue: #1d7898;
+      --line: #e8e6df;
+      --radius: 20px;
+      --shadow: 0 14px 40px rgba(23, 37, 59, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+    .skip-link {
+      position: absolute;
+      top: -70px;
+      left: 16px;
+      z-index: 20;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 700;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248,247,243,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,230,223,.8);
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.04em; font-size: 1.25rem; }
+    .brand img { width: 43px; height: 43px; }
+    .brand span span { color: var(--orange); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: .93rem; font-weight: 700; }
+    nav a { transition: color .2s; }
+    nav a:hover { color: var(--orange-ink); }
+    .nav-cta, .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 700;
+      transition: transform .2s, background .2s, color .2s, border-color .2s;
+    }
+    .nav-cta:hover, .button:hover { background: var(--orange-ink); transform: translateY(-2px); }
+
+    .hero {
+      padding: 76px 0 84px;
+      scroll-margin-top: 92px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 54px;
+    }
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .98; letter-spacing: -.075em; margin: 14px 0 20px; text-wrap: balance; }
+    h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.1rem; text-wrap: pretty; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+    .button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .button.secondary:hover { background: var(--orange-ink); color: var(--white); border-color: var(--orange-ink); }
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      border-radius: 32px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, #ffe0aa 0 8%, transparent 9%),
+        radial-gradient(circle at 80% 75%, #bedee5 0 10%, transparent 11%),
+        linear-gradient(145deg, #ffe4cc, #d9eef0 52%, #e9e4ff);
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; border: 1px solid rgba(23,37,59,.13); border-radius: 50%;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+    .hero-art::before { width: 340px; height: 340px; }
+    .hero-art::after { width: 420px; height: 420px; }
+    .hero-logo { position: relative; z-index: 1; width: min(300px, 64%); height: auto; filter: drop-shadow(0 16px 18px rgba(23,37,59,.18)); }
+    .sticker { position: absolute; z-index: 2; background: white; box-shadow: var(--shadow); border-radius: 14px; padding: 11px 15px; font-weight: 800; transform: rotate(-5deg); }
+    .sticker.one { top: 5%; right: 3%; color: var(--orange); }
+    .sticker.two { bottom: 5%; left: 3%; transform: rotate(5deg); color: var(--blue); }
+
+    section { padding: 76px 0; scroll-margin-top: 92px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
+    .section-head p { margin: 0; max-width: 410px; color: var(--muted); text-wrap: pretty; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px; }
+    .card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .thumb {
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 2.7rem;
+      background: linear-gradient(135deg, #1d7898, #17253b);
+    }
+    .thumb.has-image { background: #eceae3; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card:nth-child(2) .thumb { background: linear-gradient(135deg, #f3a54a, #f36b32); }
+    .card:nth-child(3) .thumb { background: linear-gradient(135deg, #8271bd, #334e74); }
+    .card-body { padding: 20px; }
+    .tag { color: var(--orange-ink); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    .card h3 { margin: 8px 0; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; text-wrap: balance; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; color: var(--muted); font-size: .82rem; }
+    .meta .when { font-variant-numeric: tabular-nums; }
+
+    .about {
+      background: var(--ink);
+      color: white;
+      border-radius: 30px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .about p { color: #c4ccda; max-width: 650px; margin-bottom: 0; }
+    .about .eyebrow { color: #ffb27f; }
+    /* The signature used on the dark card: the attached artwork keeps its
+       orange/navy ink and its thin white outline, so the navy «منظمة» stays
+       readable against the ink background. Light areas keep the plain logo. */
+    .about-signature { width: clamp(170px, 20vw, 230px); height: auto; justify-self: end; }
+
+    /* A card or social button with no real URL stays hidden (href="#"). A
+       published article lives on this site, so its own /blog/... link shows. */
+    [data-link][href="#"], [data-link]:not([href]) { display: none; }
+    .is-empty { display: none !important; }
+
+    .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .socials a { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 700; transition: border-color .2s, color .2s; }
+    .socials a:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+
+    /* Category shortcuts, the blog filter and its search box. */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .cats-section { padding-top: 0; }
+    .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+    .cat {
+      display: grid;
+      gap: 6px;
+      padding: 20px;
+      text-align: start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .cat:hover { transform: translateY(-3px); border-color: var(--orange); box-shadow: var(--shadow); }
+    .cat-icon { font-size: 1.55rem; line-height: 1; }
+    .cat-name { font-weight: 800; font-size: 1rem; letter-spacing: -.02em; }
+    .cat-note { color: var(--muted); font-size: .84rem; }
+    .blog-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .chip:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .search input {
+      width: min(260px, 72vw);
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+    }
+    .search input:focus { outline: 3px solid rgba(29, 120, 152, .25); border-color: var(--blue); }
+    .filter-count { margin: 0 0 18px; color: var(--muted); font-size: .85rem; }
+    .cards-empty { margin: 0; padding: 26px; text-align: center; color: var(--muted); background: var(--white); border: 1px dashed var(--line); border-radius: 18px; }
+    .follow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 34px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .follow h2 { margin-top: 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .follow p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+    .follow .socials { margin-top: 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-weight: 700; }
+    .footer-links a:hover { color: var(--orange-ink); }
+
+    .site-notice { background: var(--ink); color: var(--white); font-size: .9rem; font-weight: 700; }
+    .site-notice p { margin: 0; padding: 11px 0; text-align: center; text-wrap: pretty; }
+
+    @media (max-width: 760px) {
+      .nav { height: 68px; }
+      nav { gap: 13px; font-size: .85rem; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 55px 0 65px; gap: 35px; }
+      .hero-art { min-height: 330px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .about { padding: 32px; grid-template-columns: 1fr; gap: 22px; }
+      .about-signature { width: min(260px, 80%); justify-self: start; }
+      .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      /* An odd fifth card spans the row instead of leaving half a row empty. */
+      .cats > .cat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .cat { padding: 16px; }
+      .follow { padding: 24px; }
+    }
+    /* Owner notifications: the bell and its list are built by script, only
+       for the owner, so a visitor never sees them in the page. */
+    .oc-bell-wrap { position: relative; display: inline-flex; }
+    .oc-bell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+    .oc-bell:hover, .oc-bell[aria-expanded="true"] { color: var(--orange-ink); border-color: var(--orange); }
+    .oc-bell svg { width: 19px; height: 19px; }
+    .oc-bell-count {
+      position: absolute;
+      top: -3px;
+      inset-inline-end: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 800;
+      line-height: 18px;
+      text-align: center;
+    }
+    .oc-bell-count[hidden] { display: none; }
+    .oc-bell-panel {
+      position: absolute;
+      inset-inline-end: 0;
+      top: calc(100% + 12px);
+      width: min(340px, calc(100vw - 32px));
+      max-height: min(70vh, 440px);
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      z-index: 30;
+      color: var(--ink);
+    }
+    .oc-bell-panel[hidden] { display: none; }
+    .oc-bell-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .oc-bell-head strong { font-size: .95rem; letter-spacing: -.02em; }
+    .oc-bell-clear {
+      padding: 5px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: #eef1e9;
+      color: var(--ink);
+      font: inherit;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .oc-bell-clear:hover { background: var(--orange); color: #fff; }
+    .oc-bell-list { display: grid; gap: 2px; }
+    .oc-bell-empty { margin: 10px 4px; color: var(--muted); font-size: .86rem; }
+    .oc-bell-item {
+      display: grid;
+      gap: 2px;
+      padding: 10px;
+      border-radius: 12px;
+      transition: background .2s;
+    }
+    .oc-bell-item:hover { background: #f5f3ec; }
+    .oc-bell-item strong { font-size: .85rem; font-weight: 800; }
+    .oc-bell-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .oc-bell-item small { color: var(--muted); font-size: .72rem; }
+    .oc-bell-foot { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .oc-bell-desktop {
+      width: 100%;
+      padding: 8px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--blue);
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .oc-bell-desktop:hover { background: #eef1f3; }
+    .oc-bell-desktop[hidden] { display: none; }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      nav { gap: 10px; }
+      nav a { font-size: .8rem; }
+      .brand { font-size: 1.1rem; }
+      .brand img { width: 36px; height: 36px; }
+      section { padding: 58px 0; }
+      .about { grid-template-columns: 1fr; }
+      .about-signature { width: min(245px, 88%); }
+      /* A narrow art box would put the stickers on top of the logo: give the
+         box room and cap the mark so both corners stay clear. */
+      .hero-art { min-height: 420px; }
+      .hero-logo { width: min(220px, 60%); }
+    }
+    @media (max-width: 680px) {
+      .nav { height: auto; flex-wrap: wrap; padding-block: 10px; row-gap: 6px; }
+      nav { order: 3; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
+      .lang-switch { margin-inline-start: auto; }
+    }
+    @media (max-width: 400px) {
+      .nav { gap: 10px; }
+      .brand { font-size: .95rem; gap: 7px; }
+      nav { gap: 8px; }
+      nav a { font-size: .72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .card:hover, .nav-cta:hover, .button:hover { transform: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="i18n.css" />
+  <link rel="stylesheet" href="agent.css?v=8" />
+  <script src="i18n.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="site-notice" id="siteNotice" hidden><div class="wrap"><p id="siteNoticeText"></p></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" data-i18n-attr="aria-label:brand.home" aria-label="OrgaChaos home">
+        <img width="43" height="43" data-i18n-alt="brand.logoAlt" alt="OrgaChaos logo" src="brand/orgachaos-mark.svg" />
+        <span>Orga<span>Chaos</span></span>
+      </a>
+      <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+        <a href="#videos" data-for="videos" data-i18n="nav.videos">Videos</a>
+        <a href="#blog" data-for="blog" data-i18n="nav.blog">Blog</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <!-- Owner-only: hidden for visitors; the script below reveals it after
+             a real owner sign-in. The console stays reachable at /owner.html. -->
+        <a href="login.html" data-i18n="nav.signin" data-owner-link hidden>Sign in</a>
+      </nav>
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="التبديل إلى العربية" title="التبديل إلى العربية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span data-lang-label>English</span>
+      </button>
+      <a class="nav-cta" href="#socials" data-for="socials" data-i18n="nav.follow">Follow along ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Ideas, stories &amp; a little chaos</div>
+        <h1 data-i18n-html="hero.title">Make sense<br />of the <em>mess.</em></h1>
+        <p class="hero-copy" data-i18n="hero.copy">
+          Welcome to OrgaChaos — a home for curious minds, creative experiments,
+          useful ideas, and the videos and stories that bring them to life.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#videos" data-for="videos"><span data-i18n="hero.ctaVideos">Explore videos</span> <span class="flip-rtl" aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#blog" data-for="blog" data-i18n="hero.ctaBlog">Read the blog</a>
+          <button class="button secondary" type="button" data-ask-orgabot data-i18n="hero.askBot">Ask OrgaBot</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="sticker one" aria-hidden="true" data-i18n="hero.sticker1">Creativity in motion</span>
+        <img class="hero-logo" width="290" height="299" data-i18n-alt="brand.heroAlt" alt="OrgaChaos — Organized Chaos logo" src="brand/orgachaos-logo-580.webp" fetchpriority="high" decoding="async" />
+        <span class="sticker two" aria-hidden="true" data-i18n="hero.sticker2">Curiosity welcome ✦</span>
+      </div>
+    </div>
+
+    <section id="categories" class="cats-section" aria-labelledby="catsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="cats.eyebrow">Pick a corner</div>
+            <h2 id="catsTitle" data-i18n="cats.title">Five corners of one chaos</h2>
+          </div>
+          <p data-i18n="cats.desc">Jump straight to what you came for: making something by hand, fixing a device, moving your body, opening a book, or finding an app worth your time.</p>
+        </div>
+        <div class="cats" role="group" data-i18n-attr="aria-label:cats.label" aria-label="Content categories">
+          <button type="button" class="cat" data-cat="crafts" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">🛠️</span>
+            <span class="cat-name" data-i18n="cat.crafts">Crafts</span>
+            <span class="cat-note" data-i18n="cat.craftsNote">Handmade projects, recycling and slow making.</span>
+          </button>
+          <button type="button" class="cat" data-cat="repair" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">⚡</span>
+            <span class="cat-name" data-i18n="cat.repair">Device repair</span>
+            <span class="cat-note" data-i18n="cat.repairNote">Fix it yourself, step by step.</span>
+          </button>
+          <button type="button" class="cat" data-cat="sport" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">💪</span>
+            <span class="cat-name" data-i18n="cat.sport">Sport &amp; movement</span>
+            <span class="cat-note" data-i18n="cat.sportNote">Practical training and everyday energy.</span>
+          </button>
+          <button type="button" class="cat" data-cat="books" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">📚</span>
+            <span class="cat-name" data-i18n="cat.books">Books &amp; knowledge</span>
+            <span class="cat-note" data-i18n="cat.booksNote">Ideas worth slowing down for.</span>
+          </button>
+          <button type="button" class="cat" data-cat="apps" aria-controls="blog">
+            <span class="cat-icon" aria-hidden="true">📱</span>
+            <span class="cat-name" data-i18n="cat.apps">Apps &amp; games</span>
+            <span class="cat-note" data-i18n="cat.appsNote">Useful apps and games worth your time.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" data-group>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="videos.eyebrow">Watch &amp; discover</div>
+            <h2 data-i18n="videos.title">Latest videos</h2>
+          </div>
+          <p data-i18n="videos.desc">Fresh ideas, practical takeaways, and unexpected rabbit holes—all in one place.</p>
+        </div>
+        <!-- Cards live in the owner console (Owner console → videos and blog
+             cards) and are rendered from /api/site in that order. -->
+        <div class="cards" data-cards="videos"></div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="blog.eyebrow">Notes from the chaos</div>
+            <h2 data-i18n="blog.title">Recent stories</h2>
+          </div>
+          <p data-i18n="blog.desc">Thoughts, guides, and discoveries worth slowing down for.</p>
+        </div>
+        <div class="blog-tools">
+          <div class="filters" role="group" data-i18n-attr="aria-label:blog.filterLabel" aria-label="Filter posts by category">
+            <button type="button" class="chip is-active" data-cat="all" aria-pressed="true" aria-controls="blogCards" data-i18n="cat.all">All</button>
+            <button type="button" class="chip" data-cat="crafts" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.crafts">Crafts</button>
+            <button type="button" class="chip" data-cat="repair" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.repair">Device repair</button>
+            <button type="button" class="chip" data-cat="sport" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.sport">Sport &amp; movement</button>
+            <button type="button" class="chip" data-cat="books" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.books">Books &amp; knowledge</button>
+            <button type="button" class="chip" data-cat="apps" aria-pressed="false" aria-controls="blogCards" data-i18n="cat.apps">Apps &amp; games</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden" data-i18n="blog.searchLabel">Search the blog</span>
+            <input id="blogSearch" type="search" placeholder="Search posts…" data-i18n-attr="placeholder:blog.searchPlaceholder" aria-controls="blogCards" autocomplete="off" />
+          </label>
+        </div>
+        <p class="filter-count" id="blogCount" role="status" aria-live="polite"></p>
+        <!-- Same list, managed in the owner console. -->
+        <div class="cards" id="blogCards" data-cards="blog"></div>
+        <p class="cards-empty" id="blogEmpty" hidden></p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="about">
+          <div>
+            <div class="eyebrow" data-i18n="about.eyebrow">A bit about OrgaChaos</div>
+            <h2 data-i18n-html="about.title">Organized enough<br />to make room for wonder.</h2>
+            <p data-i18n="about.text">
+              OrgaChaos is where ideas meet curiosity. Follow along for videos,
+              articles, and creative projects that turn everyday tangles into
+              something interesting, useful, or simply fun.
+            </p>
+          </div>
+          <img class="about-signature" width="230" height="237" alt="" aria-hidden="true" loading="lazy" decoding="async" src="brand/orgachaos-signature-dark.webp" />
+        </div>
+      </div>
+    </section>
+
+    <section id="follow">
+      <div class="wrap">
+        <div class="follow">
+          <div>
+            <div class="eyebrow" data-i18n="follow.eyebrow">Stay close</div>
+            <h2 data-i18n="follow.title">Watch the chaos come to life.</h2>
+            <p data-i18n="follow.desc">The videos are where the projects actually happen. The only channel we can confirm today is YouTube, so that is the one link here — no invented profiles.</p>
+          </div>
+          <!-- The only real profile link OrgaChaos has today. Instagram and
+               TikTok were placeholders with no address, so they are not shown. -->
+          <div class="socials" id="socials" data-group>
+            <a href="https://youtu.be/vnXPYNEobt4" data-link target="_blank" rel="noopener" data-i18n-attr="aria-label:follow.youtube" data-i18n="follow.youtube" aria-label="Watch OrgaChaos on YouTube">Watch on YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> <span data-i18n="footer.rights">OrgaChaos. All rights reserved.</span></span>
+      <div class="footer-links" role="navigation" data-i18n-attr="aria-label:footer.label" aria-label="Footer links">
+        <a href="#categories" data-i18n="nav.categories">Categories</a>
+        <a href="#videos" data-for="videos" data-i18n="nav.videos">Videos</a>
+        <a href="#blog" data-i18n="nav.blog">Blog</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="https://youtu.be/vnXPYNEobt4" target="_blank" rel="noopener" data-i18n="footer.youtube">YouTube ↗</a>
+      </div>
+      <span data-i18n="footer.tag">Organized Chaos ✦</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    (function () {
+      var box = document.getElementById("siteNotice");
+      var text = document.getElementById("siteNoticeText");
+      var notice = { ar: "", en: "" };
+
+      function render() {
+        var lang = (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
+        var value = String(notice[lang] || notice.en || notice.ar || "").trim();
+        text.textContent = value;
+        box.hidden = !value;
+      }
+
+      document.addEventListener("orga:lang", render);
+
+      fetch("/api/site", { headers: { Accept: "application/json" } })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) {
+          if (!data || !data.notice) return;
+          notice = { ar: String(data.notice.ar || ""), en: String(data.notice.en || "") };
+          render();
+        })
+        .catch(function () { /* the banner stays hidden */ });
+    })();
+  </script>
+  <script>
+    (function () {
+      // Cards are written in the owner console and rendered here in that order,
+      // in the language the visitor picked. A section (videos, blog, socials)
+      // with no real http(s) link is hidden, together with every navigation or
+      // hero control that points at it, so no visitor can reach an empty
+      // section or a dead link.
+      var boxes = {
+        videos: document.querySelector('[data-cards="videos"]'),
+        blog: document.querySelector('[data-cards="blog"]')
+      };
+      var emblems = { videos: "▶", blog: "✎" };
+      var meta = {
+        videos: { label: "videos.watchNow", fallback: "Watch now", arrow: "↗" },
+        blog: { label: "blog.readStory", fallback: "Read story", arrow: "→" }
+      };
+      var cards = { videos: [], blog: [] };
+      var articles = [];
+      // The five corners the site is about. A post joins a corner through its
+      // tag (set in the owner console) or, failing that, its title.
+      var CATS = [
+        { key: "crafts", ar: "الحرف اليدوية", en: "Crafts", words: "حرف يدوية craft handmade" },
+        { key: "repair", ar: "صيانة الأجهزة", en: "Device repair", words: "صيانة إصلاح repair fix device" },
+        { key: "sport", ar: "الرياضة والحركة", en: "Sport & movement", words: "رياضة حركة sport fitness movement" },
+        { key: "books", ar: "الكتب والمعرفة", en: "Books & knowledge", words: "كتب قراءة معرفة book reading knowledge" },
+        { key: "apps", ar: "التطبيقات والألعاب", en: "Apps & games", words: "تطبيقات ألعاب app apps game games" }
+      ];
+      var activeCat = "all";
+      var query = "";
+      var blogItems = [];
+
+      function lang() {
+        return (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
+      }
+      function pick(value) {
+        if (!value) return "";
+        if (typeof value === "string") return value.trim();
+        var code = lang();
+        return String(value[code] || value.en || value.ar || "").trim();
+      }
+      function label(key, fallback) {
+        var text = window.OrgaI18n && window.OrgaI18n.t ? window.OrgaI18n.t(key) : null;
+        return text || fallback;
+      }
+      function isLive(link) {
+        // A published article lives on this site, at /blog/<slug>.
+        return /^(https?:\/\/|\/)/i.test(link.getAttribute("href") || "");
+      }
+      function applyGroups() {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-group]"), function (group) {
+          var links = group.querySelectorAll("[data-link]");
+          var live = false;
+          for (var i = 0; i < links.length; i++) {
+            if (isLive(links[i])) { live = true; break; }
+          }
+          group.classList.toggle("is-empty", !live);
+          Array.prototype.forEach.call(document.querySelectorAll('[data-for="' + group.id + '"]'),
+            function (control) { control.classList.toggle("is-empty", !live); });
+        });
+      }
+      function node(tag, className, text) {
+        var element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text) element.textContent = text;
+        return element;
+      }
+
+      function cardNode(section, card) {
+        var title = pick(card.title);
+        var link = node("a", "card");
+        link.href = card.href;
+        if (/^https?:/i.test(card.href)) link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("data-link", "");
+        link.setAttribute("aria-label", title);
+
+        var thumb = node("div", "thumb");
+        if (card.thumb) {
+          thumb.className = "thumb has-image";
+          var image = node("img");
+          image.src = card.thumb;
+          image.alt = "";
+          image.loading = "lazy";
+          thumb.appendChild(image);
+        } else {
+          thumb.setAttribute("aria-hidden", "true");
+          thumb.textContent = emblems[section] || "✦";
+        }
+
+        var body = node("div", "card-body");
+        var tag = pick(card.tag);
+        if (tag) body.appendChild(node("div", "tag", tag));
+        body.appendChild(node("h3", "", title));
+        var text = pick(card.text);
+        if (text) body.appendChild(node("p", "", text));
+
+        var foot = node("div", "meta");
+        if (card.when) {
+          var when = node("span", "when", card.when);
+          if (card.iso) {
+            var time = node("time", "", card.when);
+            time.dateTime = card.iso;
+            when.textContent = "";
+            when.appendChild(time);
+          }
+          foot.appendChild(when);
+        }
+        var words = meta[section] || {};
+        foot.appendChild(node("span", "", label(words.label, words.fallback)));
+        var arrow = node("span", "", words.arrow || "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        foot.appendChild(arrow);
+        body.appendChild(foot);
+
+        link.appendChild(thumb);
+        link.appendChild(body);
+        return link;
+      }
+
+      function articleDate(article) {
+        if (!article.created) return { when: "", iso: "" };
+        var date = new Date(Number(article.created) * 1000);
+        var when = "";
+        try {
+          when = date.toLocaleDateString(lang() === "ar" ? "ar-DZ" : "en-GB", {
+            year: "numeric", month: "long", day: "numeric", timeZone: "Africa/Algiers"
+          });
+        } catch (error) { when = ""; }
+        return { when: when, iso: date.toISOString() };
+      }
+
+      function articleNode(article) {
+        var code = lang() === "ar" ? "ar" : "en";
+        var body = String(article.body || "").replace(/^#+\s*/gm, "").replace(/\s+/g, " ").trim();
+        // English visitors see the English card title and excerpt; the article
+        // itself keeps the language and text it was written in.
+        var title = code === "en" ? (article.titleEn || article.title) : article.title;
+        var text = code === "en"
+          ? (article.excerptEn || article.excerpt || body)
+          : (article.excerpt || body);
+        var date = articleDate(article);
+        return cardNode("blog", {
+          // The story card opens the exact published article address.
+          href: (location.origin || "") + "/blog/" + encodeURIComponent(article.slug),
+          title: title,
+          text: text.slice(0, 170),
+          thumb: article.image || "",
+          when: date.when,
+          iso: date.iso,
+          tag: article.tag && (article.tag.ar || article.tag.en)
+            ? article.tag
+            : (article.lang === "ar" ? "مقال" : "Article")
+        });
+      }
+
+      function fold(text) {
+        return String(text || "")
+          .toLowerCase()
+          .replace(/[\u064B-\u0652\u0640]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function categoryOf(tag, title) {
+        var tagged = fold(pick(tag));
+        var titled = fold(pick(title));
+        for (var i = 0; i < CATS.length; i++) {
+          var cat = CATS[i];
+          var names = [fold(cat.ar), fold(cat.en)].concat(cat.words.split(" "));
+          for (var j = 0; j < names.length; j++) {
+            if (!names[j]) continue;
+            if (tagged.indexOf(names[j]) !== -1) return cat.key;
+          }
+          // Without a category tag, a clear word in the title still counts.
+          if (!tagged && titled.indexOf(fold(cat.ar)) !== -1) return cat.key;
+        }
+        return "other";
+      }
+
+      function applyFilter() {
+        var shown = 0;
+        blogItems.forEach(function (item) {
+          var matches = (activeCat === "all" || item.cat === activeCat) &&
+            (!query || item.text.indexOf(query) !== -1);
+          item.node.hidden = !matches;
+          if (matches) shown += 1;
+        });
+        var empty = document.getElementById("blogEmpty");
+        if (empty) {
+          empty.hidden = shown > 0;
+          if (!shown) {
+            var key = blogItems.length ? "blog.noMatch" : "blog.empty";
+            empty.textContent = label(key, key === "blog.empty"
+              ? "Nothing has been published here yet."
+              : "Nothing matches this filter yet.");
+          }
+        }
+        var count = document.getElementById("blogCount");
+        if (count) count.textContent = label("blog.showing", "Showing") + " " + shown;
+      }
+
+      function render() {
+        var blogBox = boxes.blog;
+        if (blogBox) {
+          while (blogBox.firstChild) blogBox.removeChild(blogBox.firstChild);
+        }
+        blogItems = [];
+        (cards.blog || []).forEach(function (card) {
+          var node = cardNode("blog", card);
+          if (blogBox) blogBox.appendChild(node);
+          blogItems.push({
+            node: node,
+            cat: categoryOf(card.tag, card.title),
+            text: fold([pick(card.title), pick(card.tag), pick(card.text)].join(" "))
+          });
+        });
+        articles.forEach(function (article) {
+          var node = articleNode(article);
+          if (blogBox) blogBox.appendChild(node);
+          blogItems.push({
+            node: node,
+            cat: categoryOf(article.tag, article.title),
+            text: fold([article.title, pick(article.tag), article.body].join(" "))
+          });
+        });
+
+        var videoBox = boxes.videos;
+        if (videoBox) {
+          while (videoBox.firstChild) videoBox.removeChild(videoBox.firstChild);
+          (cards.videos || []).forEach(function (card) {
+            videoBox.appendChild(cardNode("videos", card));
+          });
+        }
+
+        applyFilter();
+        applyGroups();
+      }
+
+      function setCat(value) {
+        activeCat = value || "all";
+        Array.prototype.forEach.call(document.querySelectorAll(".chip[data-cat]"), function (chip) {
+          var on = chip.getAttribute("data-cat") === activeCat;
+          chip.classList.toggle("is-active", on);
+          chip.setAttribute("aria-pressed", String(on));
+        });
+        applyFilter();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"), function (control) {
+        control.addEventListener("click", function () {
+          setCat(control.getAttribute("data-cat"));
+          var blog = document.getElementById("blog");
+          if (blog && control.classList.contains("cat")) {
+            blog.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      var searchBox = document.getElementById("blogSearch");
+      if (searchBox) {
+        searchBox.addEventListener("input", function () {
+          query = fold(searchBox.value);
+          applyFilter();
+        });
+      }
+
+      document.addEventListener("orga:lang", render);
+      applyGroups();
+
+      function loadContent() {
+        return fetch("/api/site", { headers: { Accept: "application/json" }, cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data || !data.cards) return;
+            cards = { videos: data.cards.videos || [], blog: data.cards.blog || [] };
+            articles = Array.isArray(data.articles) ? data.articles : [];
+            render();
+          })
+          .catch(function () { /* the sections stay hidden without data */ });
+      }
+
+      loadContent();
+      // The assistant publishes for the owner: the page shows it at once.
+      document.addEventListener("orga:content", loadContent);
+    })();
+  </script>
+  <script src="/agent.js?v=8" defer></script>
+  <script>
+    (function () {
+      // The site itself knows the owner. After signing in, the navigation
+      // offers the console instead of "Sign in", and in a preview frame (where
+      // the session cookie is never sent) the same token the login page put in
+      // the URL fragment is used to load the assistant.
+      var match = /(?:^#|&)oc=([^&]+)/.exec(location.hash || "");
+      var token = match ? decodeURIComponent(match[1]) : "";
+      // Opening another page (or reloading) drops the fragment; this tab keeps
+      // the token, so the owner stays the owner even where the frame drops the
+      // session cookie.
+      try {
+        if (token) sessionStorage.setItem("ocOwnerToken", token);
+        else token = sessionStorage.getItem("ocOwnerToken") || "";
+      } catch (error) { /* storage blocked: the fragment is the only carrier */ }
+      // The assistant runs later, after this script; hand it the same token so
+      // the owner keeps publishing powers even when the frame drops the cookie.
+      window.OrgaOwnerToken = token;
+      var headers = { Accept: "application/json" };
+      if (token) headers["X-Owner-Token"] = token;
+
+      function consoleLabel() {
+        var text = window.OrgaI18n && window.OrgaI18n.t ? window.OrgaI18n.t("nav.console") : "";
+        return text && text !== "nav.console" ? text : "Owner console";
+      }
+
+      function loadAgent() {
+        if (document.querySelector('script[src^="/agent.js"]')) return;
+        fetch("/agent.js", { headers: headers, cache: "no-store" })
+          .then(function (response) { return response.ok ? response.text() : ""; })
+          .then(function (code) {
+            if (!code || code.indexOf("neutralised") !== -1) return;
+            fetch("/agent.css", { headers: headers, cache: "no-store" })
+              .then(function (response) { return response.ok ? response.text() : ""; })
+              .then(function (css) {
+                if (css && css.indexOf("safe for visitors") === -1) {
+                  var style = document.createElement("style");
+                  style.textContent = css;
+                  document.head.appendChild(style);
+                }
+              })
+              .catch(function () { /* the assistant still opens unstyled */ });
+            var script = document.createElement("script");
+            script.textContent = code;
+            document.body.appendChild(script);
+          })
+          .catch(function () { /* the console still works without it */ });
+      }
+
+      fetch("/api/owner/status", { headers: headers, cache: "no-store" })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) {
+          if (!data || !data.signedIn) return;
+          var link = document.querySelector("nav [data-owner-link]");
+          if (link) {
+            link.hidden = false;
+            link.href = "owner.html" + (token ? "#oc=" + encodeURIComponent(token) : "");
+            link.setAttribute("data-i18n", "nav.console");
+            link.textContent = consoleLabel();
+          }
+          loadAgent();
+        })
+        .catch(function () { /* visitors keep the owner links hidden */ });
+    })();
+  </script>
+  <script>
+    (function () {
+      // One obvious way in: the home page button opens the OrgaBot panel that
+      // the assistant script already builds. It may load a moment later, so the
+      // click waits for the launcher instead of failing silently.
+      function openAgent(attempts) {
+        var launcher = document.getElementById("ocAgentBtn");
+        if (launcher) {
+          launcher.click();
+          return;
+        }
+        if (attempts > 0) setTimeout(function () { openAgent(attempts - 1); }, 250);
+      }
+      document.addEventListener("click", function (event) {
+        var control = event.target.closest ? event.target.closest("[data-ask-orgabot]") : null;
+        if (!control) return;
+        event.preventDefault();
+        openAgent(20);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      // The owner's activity feed: what the assistant and the owner changed on
+      // the site. The list lives on the server, so it is the same feed on every
+      // device, and the bell is built only for a signed-in owner.
+      var token = window.OrgaOwnerToken || "";
+      var headers = { Accept: "application/json" };
+      if (token) headers["X-Owner-Token"] = token;
+      var latest = [];
+      var latestUnread = 0;
+      var seen = 0;
+      var primed = false;
+
+      var FALLBACK = {
+        ar: { title: "الإشعارات", label: "الإشعارات", clear: "مسح الكل",
+              empty: "لا شيء حدث بعد.", desktop: "تفعيل إشعارات المتصفح" },
+        en: { title: "Notifications", label: "Notifications", clear: "Clear all",
+              empty: "Nothing has happened yet.", desktop: "Enable browser alerts" }
+      };
+
+      function lang() {
+        return (window.OrgaI18n && window.OrgaI18n.lang) || document.documentElement.lang || "en";
+      }
+      function t(key) {
+        if (window.OrgaI18n) {
+          var value = window.OrgaI18n.t("notify." + key);
+          if (value !== null) return value;
+        }
+        return FALLBACK[lang() === "ar" ? "ar" : "en"][key] || "";
+      }
+      function pick(value) {
+        if (!value) return "";
+        if (typeof value === "string") return value;
+        var code = lang() === "ar" ? "ar" : "en";
+        return String(value[code] || value.en || value.ar || "");
+      }
+      function ago(seconds) {
+        var gap = Math.max(0, Math.floor(Date.now() / 1000) - (Number(seconds) || 0));
+        var arabic = lang() === "ar";
+        if (gap < 60) return arabic ? "الآن" : "just now";
+        var minutes = Math.floor(gap / 60);
+        if (minutes < 60) return arabic ? "قبل " + minutes + " د" : minutes + "m ago";
+        var hours = Math.floor(minutes / 60);
+        if (hours < 24) return arabic ? "قبل " + hours + " س" : hours + "h ago";
+        var days = Math.floor(hours / 24);
+        if (days === 1) return arabic ? "أمس" : "yesterday";
+        return new Date((Number(seconds) || 0) * 1000).toLocaleDateString(
+          arabic ? "ar" : "en", { day: "numeric", month: "short" });
+      }
+
+      var wrap, bell, count, panelEl, listEl, clearBtn, desktopBtn;
+
+      function build() {
+        wrap = document.createElement("div");
+        wrap.className = "oc-bell-wrap";
+        wrap.innerHTML =
+          '<button type="button" class="oc-bell" aria-haspopup="dialog" aria-expanded="false">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>' +
+          '<span class="oc-bell-count" hidden></span></button>' +
+          '<div class="oc-bell-panel" role="dialog" hidden>' +
+          '<div class="oc-bell-head"><strong></strong><button type="button" class="oc-bell-clear"></button></div>' +
+          '<div class="oc-bell-list"></div>' +
+          '<div class="oc-bell-foot"><button type="button" class="oc-bell-desktop" hidden></button></div>' +
+          "</div>";
+        bell = wrap.querySelector(".oc-bell");
+        count = wrap.querySelector(".oc-bell-count");
+        panelEl = wrap.querySelector(".oc-bell-panel");
+        listEl = wrap.querySelector(".oc-bell-list");
+        clearBtn = wrap.querySelector(".oc-bell-clear");
+        desktopBtn = wrap.querySelector(".oc-bell-desktop");
+
+        bell.addEventListener("click", function () {
+          if (panelEl.hidden) openPanel();
+          else closePanel();
+        });
+        clearBtn.addEventListener("click", clearAll);
+        desktopBtn.addEventListener("click", askDesktop);
+        document.addEventListener("click", function (event) {
+          if (!panelEl.hidden && !wrap.contains(event.target)) closePanel();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !panelEl.hidden) closePanel();
+        });
+      }
+
+      function render(items, unread) {
+        latest = items;
+        latestUnread = unread;
+        if (unread > 0) {
+          count.hidden = false;
+          count.textContent = unread > 9 ? "9+" : String(unread);
+        } else {
+          count.hidden = true;
+          count.textContent = "";
+        }
+        listEl.innerHTML = "";
+        if (!items.length) {
+          var empty = document.createElement("p");
+          empty.className = "oc-bell-empty";
+          empty.textContent = t("empty");
+          listEl.appendChild(empty);
+          return;
+        }
+        items.forEach(function (item) {
+          var row = document.createElement(item.url ? "a" : "div");
+          row.className = "oc-bell-item";
+          if (item.url) {
+            row.href = item.url;
+            if (/^https?:/i.test(item.url)) row.target = "_blank";
+            row.rel = "noopener";
+          }
+          var head = document.createElement("strong");
+          head.textContent = pick(item.title) || t("title");
+          var body = document.createElement("p");
+          body.textContent = pick(item.body) || "";
+          body.hidden = !body.textContent;
+          var when = document.createElement("small");
+          when.textContent = ago(item.ts);
+          row.appendChild(head);
+          row.appendChild(body);
+          row.appendChild(when);
+          listEl.appendChild(row);
+        });
+      }
+
+      function applyLabels() {
+        if (!wrap) return;
+        bell.setAttribute("aria-label", t("label"));
+        bell.title = t("label");
+        panelEl.setAttribute("aria-label", t("title"));
+        wrap.querySelector(".oc-bell-head strong").textContent = t("title");
+        clearBtn.textContent = t("clear");
+        desktopBtn.textContent = t("desktop");
+        if (!("Notification" in window) || Notification.permission === "granted") desktopBtn.hidden = true;
+        render(latest, latestUnread);
+      }
+
+      function post(body) {
+        var out = { Accept: "application/json", "Content-Type": "application/json" };
+        if (token) out["X-Owner-Token"] = token;
+        return fetch("/api/owner/notifications", {
+          method: "POST", headers: out, body: JSON.stringify(body)
+        }).then(function (response) { return response.ok ? response.json() : null; });
+      }
+
+      function openPanel() {
+        panelEl.hidden = false;
+        bell.setAttribute("aria-expanded", "true");
+        if (latestUnread) {
+          count.hidden = true;
+          latestUnread = 0;
+          post({ read: true }).catch(function () { /* the badge returns on the next poll */ });
+        }
+        load();
+      }
+
+      function closePanel() {
+        panelEl.hidden = true;
+        bell.setAttribute("aria-expanded", "false");
+      }
+
+      function clearAll() {
+        post({ clear: true })
+          .then(function (data) {
+            seen = Math.floor(Date.now() / 1000);
+            render(data && Array.isArray(data.items) ? data.items : [], 0);
+          })
+          .catch(function () { /* the list stays as it is */ });
+      }
+
+      function askDesktop() {
+        if (!("Notification" in window)) {
+          desktopBtn.hidden = true;
+          return;
+        }
+        var done = function (permission) {
+          if (permission === "granted") desktopBtn.hidden = true;
+        };
+        try {
+          var answer = Notification.requestPermission(done);
+          if (answer && answer.then) answer.then(done);
+        } catch (error) { /* the browser will not ask */ }
+      }
+
+      function announce(items) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        items.slice(0, 3).forEach(function (item) {
+          try {
+            new Notification(pick(item.title) || t("title"),
+                             { body: pick(item.body) || "", tag: item.id });
+          } catch (error) { /* some browsers need a service worker */ }
+        });
+      }
+
+      function load() {
+        return fetch("/api/owner/notifications", { headers: headers, cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("notifications " + response.status);
+            return response.json();
+          })
+          .then(function (data) {
+            var items = Array.isArray(data.items) ? data.items : [];
+            var fresh = primed ? items.filter(function (item) { return Number(item.ts) > seen; }) : [];
+            seen = items.reduce(function (top, item) {
+              return Math.max(top, Number(item.ts) || 0);
+            }, seen);
+            primed = true;
+            if (fresh.length && !panelEl.hidden) announce(fresh);
+            render(items, Number(data.unread) || 0);
+          })
+          .catch(function () { /* the bell stays quiet */ });
+      }
+
+      function boot() {
+        var place = document.querySelector("header .nav nav");
+        if (!place) return;
+        fetch("/api/owner/status", { headers: headers, cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (!data || !data.signedIn) return;
+            build();
+            place.appendChild(wrap);
+            applyLabels();
+            load();
+            setInterval(load, 30000);
+            document.addEventListener("orga:content", load);
+            document.addEventListener("orga:lang", applyLabels);
+            document.addEventListener("visibilitychange", function () {
+              if (!document.hidden) load();
+            });
+          })
+          .catch(function () { /* visitors see nothing */ });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
